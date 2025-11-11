@@ -19,7 +19,7 @@ class LessonsViewModel @Inject constructor(
     private val _uiState = MutableStateFlow<LessonsUiState>(LessonsUiState.Loading)
     val uiState: StateFlow<LessonsUiState> = _uiState.asStateFlow()
 
-    fun loadLessons(language: String = "vn") {
+    fun loadLessons(language: String = "en") {
         viewModelScope.launch {
             _uiState.value = LessonsUiState.Loading
 

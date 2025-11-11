@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.testapp.databinding.ItemRowLessonsBinding
 import com.example.testapp.feature.lessons.domain.entities.Lesson
 import com.example.testapp.feature.lessons.domain.entities.LessonRow
-import com.example.testapp.feature.lessons.presentation.adapter.LessonIconAdapter
 
 class LessonRowsAdapter(
     private val onLessonClick: (Lesson) -> Unit
@@ -29,8 +28,8 @@ class LessonRowsAdapter(
     }
 
     class RowViewHolder(
-        private val binding: ItemRowLessonsBinding,
-        private val onLessonClick: (Lesson) -> Unit
+        binding: ItemRowLessonsBinding,
+        onLessonClick: (Lesson) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val lessonIconAdapter = LessonIconAdapter(onLessonClick)

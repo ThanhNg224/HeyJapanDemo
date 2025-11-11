@@ -10,10 +10,14 @@
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/image_lesson_icon"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:scaleType="centerCrop"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:scaleType="centerInside"
+        android:padding="3dp"
+        app:contentPadding="16dp"
         app:shapeAppearanceOverlay="@style/CircleImageView"
+        app:strokeColor="@android:color/holo_green_dark"
+        app:strokeWidth="3dp"
         tools:src="@tools:sample/avatars" />
 
     <TextView

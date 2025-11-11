@@ -1,0 +1,507 @@
+{
+  "project_info": {
+    "name": "testapp",
+    "path": "C:\\Users\\hp\\AndroidStudioProjects\\TestApp\\app\\src\\main\\java\\com\\example\\testapp",
+    "generated_at": "2025-11-11T17:02:32.028681",
+    "total_files": 24,
+    "total_size": 22124
+  },
+  "structure": {
+    "core": {
+      "di": {
+        "CoroutineQualifiers.kt": {
+          "type": "file",
+          "info": {
+            "size": 244,
+            "last_modified": "2025-11-11T17:02:31.866731",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        },
+        "DispatcherModule.kt": {
+          "type": "file",
+          "info": {
+            "size": 620,
+            "last_modified": "2025-11-11T17:02:31.9000007",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        },
+        "NetworkModule.kt": {
+          "type": "file",
+          "info": {
+            "size": 1736,
+            "last_modified": "2025-11-11T17:02:31.9065312",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        },
+        "RepositoryModule.kt": {
+          "type": "file",
+          "info": {
+            "size": 600,
+            "last_modified": "2025-11-11T17:02:31.9115565",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        }
+      }
+    },
+    "feature": {
+      "lessons": {
+        "data": {
+          "datasources": {
+            "remote": {
+              "LessonsApiService.kt": {
+                "type": "file",
+                "info": {
+                  "size": 471,
+                  "last_modified": "2025-11-11T17:02:31.9215679",
+                  "mime_type": "text/plain",
+                  "extension": ".kt"
+                }
+              },
+              "LessonsRemoteDataSource.kt": {
+                "type": "file",
+                "info": {
+                  "size": 525,
+                  "last_modified": "2025-11-11T17:02:31.9255901",
+                  "mime_type": "text/plain",
+                  "extension": ".kt"
+                }
+              }
+            }
+          },
+          "models": {
+            "LessonDto.kt": {
+              "type": "file",
+              "info": {
+                "size": 505,
+                "last_modified": "2025-11-11T17:02:31.9354331",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            },
+            "LessonMapper.kt": {
+              "type": "file",
+              "info": {
+                "size": 447,
+                "last_modified": "2025-11-11T17:02:31.9394528",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            },
+            "LessonsResponse.kt": {
+              "type": "file",
+              "info": {
+                "size": 213,
+                "last_modified": "2025-11-11T17:02:31.9424674",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          },
+          "repositories": {
+            "LessonsRepositoryImpl.kt": {
+              "type": "file",
+              "info": {
+                "size": 1593,
+                "last_modified": "2025-11-11T17:02:31.9488334",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          }
+        },
+        "domain": {
+          "entities": {
+            "Lesson.kt": {
+              "type": "file",
+              "info": {
+                "size": 182,
+                "last_modified": "2025-11-11T17:02:31.9563561",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            },
+            "LessonRow.kt": {
+              "type": "file",
+              "info": {
+                "size": 146,
+                "last_modified": "2025-11-11T17:02:31.9605674",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          },
+          "repositories": {
+            "LessonsRepository.kt": {
+              "type": "file",
+              "info": {
+                "size": 246,
+                "last_modified": "2025-11-11T17:02:31.9666813",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          },
+          "usecases": {
+            "GetLessonsUseCase.kt": {
+              "type": "file",
+              "info": {
+                "size": 488,
+                "last_modified": "2025-11-11T17:02:31.97168",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          }
+        },
+        "presentation": {
+          "adapter": {
+            "LessonIconAdapter.kt": {
+              "type": "file",
+              "info": {
+                "size": 2037,
+                "last_modified": "2025-11-11T17:02:31.9816606",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            },
+            "LessonRowsAdapter.kt": {
+              "type": "file",
+              "info": {
+                "size": 2189,
+                "last_modified": "2025-11-11T17:02:31.9857069",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          },
+          "ui": {
+            "LessonsFragment.kt": {
+              "type": "file",
+              "info": {
+                "size": 4195,
+                "last_modified": "2025-11-11T17:02:31.9905051",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          },
+          "viewmodel": {
+            "LessonsUiState.kt": {
+              "type": "file",
+              "info": {
+                "size": 349,
+                "last_modified": "2025-11-11T17:02:31.9968463",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            },
+            "LessonsViewModel.kt": {
+              "type": "file",
+              "info": {
+                "size": 1443,
+                "last_modified": "2025-11-11T17:02:31.999846",
+                "mime_type": "text/plain",
+                "extension": ".kt"
+              }
+            }
+          }
+        }
+      }
+    },
+    "MainActivity.kt": {
+      "type": "file",
+      "info": {
+        "size": 664,
+        "last_modified": "2025-11-11T17:02:32.0083592",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    "TestApplication.kt": {
+      "type": "file",
+      "info": {
+        "size": 166,
+        "last_modified": "2025-11-11T17:02:32.0126052",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    "ui": {
+      "theme": {
+        "Color.kt": {
+          "type": "file",
+          "info": {
+            "size": 293,
+            "last_modified": "2025-11-11T17:02:32.0156032",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        },
+        "Theme.kt": {
+          "type": "file",
+          "info": {
+            "size": 1751,
+            "last_modified": "2025-11-11T17:02:32.018606",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        },
+        "Type.kt": {
+          "type": "file",
+          "info": {
+            "size": 1021,
+            "last_modified": "2025-11-11T17:02:32.022108",
+            "mime_type": "text/plain",
+            "extension": ".kt"
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "core\\di\\CoroutineQualifiers.kt",
+      "content": "package com.example.testapp.core.di\r\n\r\nimport javax.inject.Qualifier\r\n\r\n@Qualifier\r\n@Retention(AnnotationRetention.BINARY)\r\nannotation class IoDispatcher\r\n\r\n@Qualifier\r\n@Retention(AnnotationRetention.BINARY)\r\nannotation class MainDispatcher\r\n\r\n",
+      "info": {
+        "size": 244,
+        "last_modified": "2025-11-11T17:02:31.866731",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "core\\di\\DispatcherModule.kt",
+      "content": "package com.example.testapp.core.di\r\n\r\nimport dagger.Module\r\nimport dagger.Provides\r\nimport dagger.hilt.InstallIn\r\nimport dagger.hilt.components.SingletonComponent\r\nimport kotlinx.coroutines.CoroutineDispatcher\r\nimport kotlinx.coroutines.Dispatchers\r\nimport javax.inject.Singleton\r\n\r\n@Module\r\n@InstallIn(SingletonComponent::class)\r\nobject DispatcherModule {\r\n    \r\n    @Provides\r\n    @Singleton\r\n    @IoDispatcher\r\n    fun provideIoDispatcher(): CoroutineDispatcher = Dispatchers.IO\r\n    \r\n    @Provides\r\n    @Singleton\r\n    @MainDispatcher\r\n    fun provideMainDispatcher(): CoroutineDispatcher = Dispatchers.Main\r\n}\r\n\r\n",
+      "info": {
+        "size": 620,
+        "last_modified": "2025-11-11T17:02:31.9000007",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "core\\di\\NetworkModule.kt",
+      "content": "package com.example.testapp.core.di\r\n\r\nimport com.example.testapp.feature.lessons.data.datasources.remote.LessonsApiService\r\nimport dagger.Module\r\nimport dagger.Provides\r\nimport dagger.hilt.InstallIn\r\nimport dagger.hilt.components.SingletonComponent\r\nimport okhttp3.OkHttpClient\r\nimport okhttp3.logging.HttpLoggingInterceptor\r\nimport retrofit2.Retrofit\r\nimport retrofit2.converter.gson.GsonConverterFactory\r\nimport java.util.concurrent.TimeUnit\r\nimport javax.inject.Singleton\r\n\r\n@Module\r\n@InstallIn(SingletonComponent::class)\r\nobject NetworkModule {\r\n    \r\n    private const val BASE_URL = \"https://v2.heyjapan.net/\"\r\n    \r\n    @Provides\r\n    @Singleton\r\n    fun provideHttpLoggingInterceptor(): HttpLoggingInterceptor {\r\n        return HttpLoggingInterceptor().apply {\r\n            level = HttpLoggingInterceptor.Level.BODY\r\n        }\r\n    }\r\n    \r\n    @Provides\r\n    @Singleton\r\n    fun provideOkHttpClient(\r\n        loggingInterceptor: HttpLoggingInterceptor\r\n    ): OkHttpClient {\r\n        return OkHttpClient.Builder()\r\n            .addInterceptor(loggingInterceptor)\r\n            .connectTimeout(30, TimeUnit.SECONDS)\r\n            .readTimeout(30, TimeUnit.SECONDS)\r\n            .writeTimeout(30, TimeUnit.SECONDS)\r\n            .build()\r\n    }\r\n    \r\n    @Provides\r\n    @Singleton\r\n    fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {\r\n        return Retrofit.Builder()\r\n            .baseUrl(BASE_URL)\r\n            .client(okHttpClient)\r\n            .addConverterFactory(GsonConverterFactory.create())\r\n            .build()\r\n    }\r\n    \r\n    @Provides\r\n    @Singleton\r\n    fun provideLessonsApiService(retrofit: Retrofit): LessonsApiService {\r\n        return retrofit.create(LessonsApiService::class.java)\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 1736,
+        "last_modified": "2025-11-11T17:02:31.9065312",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "core\\di\\RepositoryModule.kt",
+      "content": "package com.example.testapp.core.di\r\n\r\nimport com.example.testapp.feature.lessons.data.repositories.LessonsRepositoryImpl\r\nimport com.example.testapp.feature.lessons.domain.repositories.LessonsRepository\r\nimport dagger.Binds\r\nimport dagger.Module\r\nimport dagger.hilt.InstallIn\r\nimport dagger.hilt.components.SingletonComponent\r\nimport javax.inject.Singleton\r\n\r\n@Module\r\n@InstallIn(SingletonComponent::class)\r\nabstract class RepositoryModule {\r\n\r\n    @Binds\r\n    @Singleton\r\n    abstract fun bindLessonsRepository(\r\n        lessonsRepositoryImpl: LessonsRepositoryImpl\r\n    ): LessonsRepository\r\n}\r\n\r\n",
+      "info": {
+        "size": 600,
+        "last_modified": "2025-11-11T17:02:31.9115565",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\data\\datasources\\remote\\LessonsApiService.kt",
+      "content": "package com.example.testapp.feature.lessons.data.datasources.remote\r\n\r\nimport com.example.testapp.feature.lessons.data.models.LessonsResponse\r\nimport retrofit2.http.Body\r\nimport retrofit2.http.POST\r\n\r\ninterface LessonsApiService {\r\n    @POST(\"lessons/listLessons\")\r\n    suspend fun listLessons(\r\n        @Body request: LessonsRequest\r\n    ): LessonsResponse\r\n}\r\n\r\ndata class LessonsRequest(\r\n    val language: String,\r\n    val type: List<String> = listOf(\"lesson\")\r\n)\r\n\r\n",
+      "info": {
+        "size": 471,
+        "last_modified": "2025-11-11T17:02:31.9215679",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\data\\datasources\\remote\\LessonsRemoteDataSource.kt",
+      "content": "package com.example.testapp.feature.lessons.data.datasources.remote\r\n\r\nimport com.example.testapp.feature.lessons.data.models.LessonsResponse\r\nimport javax.inject.Inject\r\n\r\nclass LessonsRemoteDataSource @Inject constructor(\r\n    private val apiService: LessonsApiService\r\n) {\r\n    suspend fun fetchLessons(language: String): LessonsResponse {\r\n        val request = LessonsRequest(\r\n            language = language,\r\n            type = listOf(\"lesson\")\r\n        )\r\n        return apiService.listLessons(request)\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 525,
+        "last_modified": "2025-11-11T17:02:31.9255901",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\data\\models\\LessonDto.kt",
+      "content": "package com.example.testapp.feature.lessons.data.models\r\n\r\nimport com.google.gson.annotations.SerializedName\r\n\r\ndata class LessonDto(\r\n    @SerializedName(\"id_count_lesson\")\r\n    val idCountLesson: Int?,\r\n    @SerializedName(\"lesson_name\")\r\n    val lessonName: String?,\r\n    @SerializedName(\"type\")\r\n    val type: String?,\r\n    @SerializedName(\"icon_show\")\r\n    val iconShow: String?,\r\n    @SerializedName(\"index_map\")\r\n    val indexMap: Int?,\r\n    @SerializedName(\"key_id\")\r\n    val keyId: String?\r\n)\r\n\r\n",
+      "info": {
+        "size": 505,
+        "last_modified": "2025-11-11T17:02:31.9354331",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\data\\models\\LessonMapper.kt",
+      "content": "package com.example.testapp.feature.lessons.data.models\r\n\r\nimport com.example.testapp.feature.lessons.domain.entities.Lesson\r\n\r\nfun LessonDto.toEntity(): Lesson? {\r\n    // Skip if required fields are null\r\n    if (lessonName == null || indexMap == null || keyId == null) {\r\n        return null\r\n    }\r\n    \r\n    return Lesson(\r\n        id = keyId,\r\n        name = lessonName,\r\n        iconUrl = iconShow,\r\n        rowIndex = indexMap\r\n    )\r\n}\r\n\r\n",
+      "info": {
+        "size": 447,
+        "last_modified": "2025-11-11T17:02:31.9394528",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\data\\models\\LessonsResponse.kt",
+      "content": "package com.example.testapp.feature.lessons.data.models\r\n\r\nimport com.google.gson.annotations.SerializedName\r\n\r\ndata class LessonsResponse(\r\n    @SerializedName(\"Lessons\")\r\n    val lessons: List<LessonDto>?\r\n)\r\n\r\n",
+      "info": {
+        "size": 213,
+        "last_modified": "2025-11-11T17:02:31.9424674",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\data\\repositories\\LessonsRepositoryImpl.kt",
+      "content": "package com.example.testapp.feature.lessons.data.repositories\r\n\r\nimport com.example.testapp.core.di.IoDispatcher\r\nimport com.example.testapp.feature.lessons.data.datasources.remote.LessonsRemoteDataSource\r\nimport com.example.testapp.feature.lessons.data.models.toEntity\r\nimport com.example.testapp.feature.lessons.domain.entities.LessonRow\r\nimport com.example.testapp.feature.lessons.domain.repositories.LessonsRepository\r\nimport kotlinx.coroutines.CoroutineDispatcher\r\nimport kotlinx.coroutines.withContext\r\nimport javax.inject.Inject\r\n\r\nclass LessonsRepositoryImpl @Inject constructor(\r\n    private val remoteDataSource: LessonsRemoteDataSource,\r\n    @IoDispatcher private val ioDispatcher: CoroutineDispatcher\r\n) : LessonsRepository {\r\n\r\n    override suspend fun getLessons(language: String): Result<List<LessonRow>> = withContext(ioDispatcher) {\r\n        try {\r\n            val response = remoteDataSource.fetchLessons(language)\r\n\r\n            // Filter and map lessons\r\n            val lessons = response.lessons\r\n                ?.filter { it.type == \"lesson\" }\r\n                ?.mapNotNull { it.toEntity() }\r\n                ?: emptyList()\r\n\r\n            // Group by rowIndex\r\n            val groupedLessons = lessons\r\n                .groupBy { it.rowIndex }\r\n                .map { (rowIndex, lessonsInRow) ->\r\n                    LessonRow(rowIndex = rowIndex, lessons = lessonsInRow)\r\n                }\r\n                .sortedBy { it.rowIndex }\r\n\r\n            Result.success(groupedLessons)\r\n        } catch (e: Exception) {\r\n            Result.failure(e)\r\n        }\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 1593,
+        "last_modified": "2025-11-11T17:02:31.9488334",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\domain\\entities\\Lesson.kt",
+      "content": "package com.example.testapp.feature.lessons.domain.entities\r\n\r\ndata class Lesson(\r\n    val id: String,\r\n    val name: String,\r\n    val iconUrl: String?,\r\n    val rowIndex: Int\r\n)\r\n\r\n",
+      "info": {
+        "size": 182,
+        "last_modified": "2025-11-11T17:02:31.9563561",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\domain\\entities\\LessonRow.kt",
+      "content": "package com.example.testapp.feature.lessons.domain.entities\r\n\r\ndata class LessonRow(\r\n    val rowIndex: Int,\r\n    val lessons: List<Lesson>\r\n)\r\n\r\n",
+      "info": {
+        "size": 146,
+        "last_modified": "2025-11-11T17:02:31.9605674",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\domain\\repositories\\LessonsRepository.kt",
+      "content": "package com.example.testapp.feature.lessons.domain.repositories\r\n\r\nimport com.example.testapp.feature.lessons.domain.entities.LessonRow\r\n\r\ninterface LessonsRepository {\r\n    suspend fun getLessons(language: String): Result<List<LessonRow>>\r\n}\r\n\r\n",
+      "info": {
+        "size": 246,
+        "last_modified": "2025-11-11T17:02:31.9666813",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\domain\\usecases\\GetLessonsUseCase.kt",
+      "content": "package com.example.testapp.feature.lessons.domain.usecases\r\n\r\nimport com.example.testapp.feature.lessons.domain.entities.LessonRow\r\nimport com.example.testapp.feature.lessons.domain.repositories.LessonsRepository\r\nimport javax.inject.Inject\r\n\r\nclass GetLessonsUseCase @Inject constructor(\r\n    private val repository: LessonsRepository\r\n) {\r\n    suspend operator fun invoke(language: String = \"vn\"): Result<List<LessonRow>> {\r\n        return repository.getLessons(language)\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 488,
+        "last_modified": "2025-11-11T17:02:31.97168",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\presentation\\adapter\\LessonIconAdapter.kt",
+      "content": "package com.example.testapp.feature.lessons.presentation.adapter\r\n\r\nimport android.view.LayoutInflater\r\nimport android.view.ViewGroup\r\nimport androidx.recyclerview.widget.DiffUtil\r\nimport androidx.recyclerview.widget.ListAdapter\r\nimport androidx.recyclerview.widget.RecyclerView\r\nimport coil.load\r\nimport com.example.testapp.R\r\nimport com.example.testapp.databinding.ItemLessonIconBinding\r\nimport com.example.testapp.feature.lessons.domain.entities.Lesson\r\n\r\nclass LessonIconAdapter(\r\n    private val onLessonClick: (Lesson) -> Unit\r\n) : ListAdapter<Lesson, LessonIconAdapter.LessonViewHolder>(LessonDiffCallback()) {\r\n\r\n    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LessonViewHolder {\r\n        val binding = ItemLessonIconBinding.inflate(\r\n            LayoutInflater.from(parent.context),\r\n            parent,\r\n            false\r\n        )\r\n        return LessonViewHolder(binding, onLessonClick)\r\n    }\r\n\r\n    override fun onBindViewHolder(holder: LessonViewHolder, position: Int) {\r\n        holder.bind(getItem(position))\r\n    }\r\n\r\n    class LessonViewHolder(\r\n        private val binding: ItemLessonIconBinding,\r\n        private val onLessonClick: (Lesson) -> Unit\r\n    ) : RecyclerView.ViewHolder(binding.root) {\r\n\r\n        fun bind(lesson: Lesson) {\r\n            binding.textLessonName.text = lesson.name\r\n            binding.imageLessonIcon.load(lesson.iconUrl) {\r\n                crossfade(true)\r\n                placeholder(R.drawable.ic_placeholder)\r\n                error(R.drawable.ic_placeholder)\r\n            }\r\n\r\n            binding.root.setOnClickListener {\r\n                onLessonClick(lesson)\r\n            }\r\n        }\r\n    }\r\n\r\n    private class LessonDiffCallback : DiffUtil.ItemCallback<Lesson>() {\r\n        override fun areItemsTheSame(oldItem: Lesson, newItem: Lesson): Boolean {\r\n            return oldItem.id == newItem.id\r\n        }\r\n\r\n        override fun areContentsTheSame(oldItem: Lesson, newItem: Lesson): Boolean {\r\n            return oldItem == newItem\r\n        }\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 2037,
+        "last_modified": "2025-11-11T17:02:31.9816606",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\presentation\\adapter\\LessonRowsAdapter.kt",
+      "content": "package com.example.testapp.feature.lessons.presentation.adapter\r\n\r\nimport android.view.LayoutInflater\r\nimport android.view.ViewGroup\r\nimport androidx.recyclerview.widget.DiffUtil\r\nimport androidx.recyclerview.widget.LinearLayoutManager\r\nimport androidx.recyclerview.widget.ListAdapter\r\nimport androidx.recyclerview.widget.RecyclerView\r\nimport com.example.testapp.databinding.ItemRowLessonsBinding\r\nimport com.example.testapp.feature.lessons.domain.entities.Lesson\r\nimport com.example.testapp.feature.lessons.domain.entities.LessonRow\r\n\r\nclass LessonRowsAdapter(\r\n    private val onLessonClick: (Lesson) -> Unit\r\n) : ListAdapter<LessonRow, LessonRowsAdapter.RowViewHolder>(RowDiffCallback()) {\r\n\r\n    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RowViewHolder {\r\n        val binding = ItemRowLessonsBinding.inflate(\r\n            LayoutInflater.from(parent.context),\r\n            parent,\r\n            false\r\n        )\r\n        return RowViewHolder(binding, onLessonClick)\r\n    }\r\n\r\n    override fun onBindViewHolder(holder: RowViewHolder, position: Int) {\r\n        holder.bind(getItem(position))\r\n    }\r\n\r\n    class RowViewHolder(\r\n        binding: ItemRowLessonsBinding,\r\n        onLessonClick: (Lesson) -> Unit\r\n    ) : RecyclerView.ViewHolder(binding.root) {\r\n\r\n        private val lessonIconAdapter = LessonIconAdapter(onLessonClick)\r\n\r\n        init {\r\n            binding.recyclerLessons.apply {\r\n                layoutManager = LinearLayoutManager(\r\n                    context,\r\n                    LinearLayoutManager.HORIZONTAL,\r\n                    false\r\n                )\r\n                adapter = lessonIconAdapter\r\n            }\r\n        }\r\n\r\n        fun bind(lessonRow: LessonRow) {\r\n            lessonIconAdapter.submitList(lessonRow.lessons)\r\n        }\r\n    }\r\n\r\n    private class RowDiffCallback : DiffUtil.ItemCallback<LessonRow>() {\r\n        override fun areItemsTheSame(oldItem: LessonRow, newItem: LessonRow): Boolean {\r\n            return oldItem.rowIndex == newItem.rowIndex\r\n        }\r\n\r\n        override fun areContentsTheSame(oldItem: LessonRow, newItem: LessonRow): Boolean {\r\n            return oldItem == newItem\r\n        }\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 2189,
+        "last_modified": "2025-11-11T17:02:31.9857069",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\presentation\\ui\\LessonsFragment.kt",
+      "content": "package com.example.testapp.feature.lessons.presentation.ui\r\n\r\nimport android.os.Bundle\r\nimport android.view.LayoutInflater\r\nimport android.view.View\r\nimport android.view.ViewGroup\r\nimport android.widget.Toast\r\nimport androidx.fragment.app.Fragment\r\nimport androidx.fragment.app.viewModels\r\nimport androidx.lifecycle.Lifecycle\r\nimport androidx.lifecycle.lifecycleScope\r\nimport androidx.lifecycle.repeatOnLifecycle\r\nimport androidx.recyclerview.widget.LinearLayoutManager\r\nimport com.example.testapp.databinding.FragmentLessonsBinding\r\nimport com.example.testapp.feature.lessons.domain.entities.Lesson\r\nimport com.example.testapp.feature.lessons.presentation.adapter.LessonRowsAdapter\r\nimport com.example.testapp.feature.lessons.presentation.viewmodel.LessonsUiState\r\nimport com.example.testapp.feature.lessons.presentation.viewmodel.LessonsViewModel\r\nimport dagger.hilt.android.AndroidEntryPoint\r\nimport kotlinx.coroutines.launch\r\n\r\n@AndroidEntryPoint\r\nclass LessonsFragment : Fragment() {\r\n\r\n    private var _binding: FragmentLessonsBinding? = null\r\n    private val binding get() = _binding!!\r\n\r\n    private val viewModel: LessonsViewModel by viewModels()\r\n\r\n    private val rowsAdapter by lazy {\r\n        LessonRowsAdapter { lesson ->\r\n            // Handle lesson click - navigate with lesson id and name\r\n            Toast.makeText(\r\n                requireContext(),\r\n                \"Lesson clicked: ${lesson.name} (ID: ${lesson.id})\",\r\n                Toast.LENGTH_SHORT\r\n            ).show()\r\n            // TODO: Navigate to lesson detail screen\r\n            // findNavController().navigate(\r\n            //     LessonsFragmentDirections.actionLessonsFragmentToLessonDetailFragment(\r\n            //         lessonId = lesson.id,\r\n            //         lessonName = lesson.name\r\n            //     )\r\n            // )\r\n        }\r\n    }\r\n\r\n    override fun onCreateView(\r\n        inflater: LayoutInflater,\r\n        container: ViewGroup?,\r\n        savedInstanceState: Bundle?\r\n    ): View {\r\n        _binding = FragmentLessonsBinding.inflate(inflater, container, false)\r\n        return binding.root\r\n    }\r\n\r\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\r\n        super.onViewCreated(view, savedInstanceState)\r\n\r\n        setupRecyclerView()\r\n        observeUiState()\r\n\r\n        // Load lessons\r\n        viewModel.loadLessons()\r\n\r\n        // Retry button click\r\n        binding.buttonRetry.setOnClickListener {\r\n            viewModel.retry()\r\n        }\r\n    }\r\n\r\n    private fun setupRecyclerView() {\r\n        binding.recyclerLessonRows.apply {\r\n            layoutManager = LinearLayoutManager(requireContext())\r\n            adapter = rowsAdapter\r\n        }\r\n    }\r\n\r\n    private fun observeUiState() {\r\n        viewLifecycleOwner.lifecycleScope.launch {\r\n            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {\r\n                viewModel.uiState.collect { state ->\r\n                    when (state) {\r\n                        is LessonsUiState.Loading -> {\r\n                            binding.progressBar.visibility = View.VISIBLE\r\n                            binding.recyclerLessonRows.visibility = View.GONE\r\n                            binding.layoutError.visibility = View.GONE\r\n                        }\r\n                        is LessonsUiState.Success -> {\r\n                            binding.progressBar.visibility = View.GONE\r\n                            binding.recyclerLessonRows.visibility = View.VISIBLE\r\n                            binding.layoutError.visibility = View.GONE\r\n                            rowsAdapter.submitList(state.rows)\r\n                        }\r\n                        is LessonsUiState.Error -> {\r\n                            binding.progressBar.visibility = View.GONE\r\n                            binding.recyclerLessonRows.visibility = View.GONE\r\n                            binding.layoutError.visibility = View.VISIBLE\r\n                            binding.textError.text = state.message\r\n                        }\r\n                    }\r\n                }\r\n            }\r\n        }\r\n    }\r\n\r\n    override fun onDestroyView() {\r\n        super.onDestroyView()\r\n        _binding = null\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 4195,
+        "last_modified": "2025-11-11T17:02:31.9905051",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\presentation\\viewmodel\\LessonsUiState.kt",
+      "content": "package com.example.testapp.feature.lessons.presentation.viewmodel\r\n\r\nimport com.example.testapp.feature.lessons.domain.entities.LessonRow\r\n\r\nsealed class LessonsUiState {\r\n    object Loading : LessonsUiState()\r\n    data class Success(val rows: List<LessonRow>) : LessonsUiState()\r\n    data class Error(val message: String) : LessonsUiState()\r\n}\r\n\r\n",
+      "info": {
+        "size": 349,
+        "last_modified": "2025-11-11T17:02:31.9968463",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "feature\\lessons\\presentation\\viewmodel\\LessonsViewModel.kt",
+      "content": "package com.example.testapp.feature.lessons.presentation.viewmodel\r\n\r\nimport androidx.lifecycle.ViewModel\r\nimport androidx.lifecycle.viewModelScope\r\nimport com.example.testapp.feature.lessons.domain.usecases.GetLessonsUseCase\r\nimport com.example.testapp.feature.lessons.presentation.viewmodel.LessonsUiState\r\nimport dagger.hilt.android.lifecycle.HiltViewModel\r\nimport kotlinx.coroutines.flow.MutableStateFlow\r\nimport kotlinx.coroutines.flow.StateFlow\r\nimport kotlinx.coroutines.flow.asStateFlow\r\nimport kotlinx.coroutines.launch\r\nimport javax.inject.Inject\r\n\r\n@HiltViewModel\r\nclass LessonsViewModel @Inject constructor(\r\n    private val getLessonsUseCase: GetLessonsUseCase\r\n) : ViewModel() {\r\n\r\n    private val _uiState = MutableStateFlow<LessonsUiState>(LessonsUiState.Loading)\r\n    val uiState: StateFlow<LessonsUiState> = _uiState.asStateFlow()\r\n\r\n    fun loadLessons(language: String = \"vn\") {\r\n        viewModelScope.launch {\r\n            _uiState.value = LessonsUiState.Loading\r\n\r\n            getLessonsUseCase(language)\r\n                .onSuccess { rows ->\r\n                    _uiState.value = LessonsUiState.Success(rows)\r\n                }\r\n                .onFailure { exception ->\r\n                    _uiState.value = LessonsUiState.Error(\r\n                        exception.message ?: \"Unknown error occurred\"\r\n                    )\r\n                }\r\n        }\r\n    }\r\n\r\n    fun retry() {\r\n        loadLessons()\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 1443,
+        "last_modified": "2025-11-11T17:02:31.999846",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "MainActivity.kt",
+      "content": "package com.example.testapp\r\n\r\nimport android.os.Bundle\r\nimport androidx.appcompat.app.AppCompatActivity\r\nimport com.example.testapp.feature.lessons.presentation.ui.LessonsFragment\r\nimport dagger.hilt.android.AndroidEntryPoint\r\n\r\n@AndroidEntryPoint\r\nclass MainActivity : AppCompatActivity() {\r\n    override fun onCreate(savedInstanceState: Bundle?) {\r\n        super.onCreate(savedInstanceState)\r\n        setContentView(R.layout.activity_main)\r\n\r\n        if (savedInstanceState == null) {\r\n            supportFragmentManager.beginTransaction()\r\n                .replace(R.id.fragment_container, LessonsFragment())\r\n                .commit()\r\n        }\r\n    }\r\n}\r\n\r\n",
+      "info": {
+        "size": 664,
+        "last_modified": "2025-11-11T17:02:32.0083592",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "TestApplication.kt",
+      "content": "package com.example.testapp\r\n\r\nimport android.app.Application\r\nimport dagger.hilt.android.HiltAndroidApp\r\n\r\n@HiltAndroidApp\r\nclass TestApplication : Application()\r\n\r\n",
+      "info": {
+        "size": 166,
+        "last_modified": "2025-11-11T17:02:32.0126052",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "ui\\theme\\Color.kt",
+      "content": "package com.example.testapp.ui.theme\r\n\r\nimport androidx.compose.ui.graphics.Color\r\n\r\nval Purple80 = Color(0xFFD0BCFF)\r\nval PurpleGrey80 = Color(0xFFCCC2DC)\r\nval Pink80 = Color(0xFFEFB8C8)\r\n\r\nval Purple40 = Color(0xFF6650a4)\r\nval PurpleGrey40 = Color(0xFF625b71)\r\nval Pink40 = Color(0xFF7D5260)",
+      "info": {
+        "size": 293,
+        "last_modified": "2025-11-11T17:02:32.0156032",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "ui\\theme\\Theme.kt",
+      "content": "package com.example.testapp.ui.theme\r\n\r\nimport android.app.Activity\r\nimport android.os.Build\r\nimport androidx.compose.foundation.isSystemInDarkTheme\r\nimport androidx.compose.material3.MaterialTheme\r\nimport androidx.compose.material3.darkColorScheme\r\nimport androidx.compose.material3.dynamicDarkColorScheme\r\nimport androidx.compose.material3.dynamicLightColorScheme\r\nimport androidx.compose.material3.lightColorScheme\r\nimport androidx.compose.runtime.Composable\r\nimport androidx.compose.ui.platform.LocalContext\r\n\r\nprivate val DarkColorScheme = darkColorScheme(\r\n    primary = Purple80,\r\n    secondary = PurpleGrey80,\r\n    tertiary = Pink80\r\n)\r\n\r\nprivate val LightColorScheme = lightColorScheme(\r\n    primary = Purple40,\r\n    secondary = PurpleGrey40,\r\n    tertiary = Pink40\r\n\r\n    /* Other default colors to override\r\n    background = Color(0xFFFFFBFE),\r\n    surface = Color(0xFFFFFBFE),\r\n    onPrimary = Color.White,\r\n    onSecondary = Color.White,\r\n    onTertiary = Color.White,\r\n    onBackground = Color(0xFF1C1B1F),\r\n    onSurface = Color(0xFF1C1B1F),\r\n    */\r\n)\r\n\r\n@Composable\r\nfun TestAppTheme(\r\n    darkTheme: Boolean = isSystemInDarkTheme(),\r\n    // Dynamic color is available on Android 12+\r\n    dynamicColor: Boolean = true,\r\n    content: @Composable () -> Unit\r\n) {\r\n    val colorScheme = when {\r\n        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {\r\n            val context = LocalContext.current\r\n            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)\r\n        }\r\n\r\n        darkTheme -> DarkColorScheme\r\n        else -> LightColorScheme\r\n    }\r\n\r\n    MaterialTheme(\r\n        colorScheme = colorScheme,\r\n        typography = Typography,\r\n        content = content\r\n    )\r\n}",
+      "info": {
+        "size": 1751,
+        "last_modified": "2025-11-11T17:02:32.018606",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    },
+    {
+      "path": "ui\\theme\\Type.kt",
+      "content": "package com.example.testapp.ui.theme\r\n\r\nimport androidx.compose.material3.Typography\r\nimport androidx.compose.ui.text.TextStyle\r\nimport androidx.compose.ui.text.font.FontFamily\r\nimport androidx.compose.ui.text.font.FontWeight\r\nimport androidx.compose.ui.unit.sp\r\n\r\n// Set of Material typography styles to start with\r\nval Typography = Typography(\r\n    bodyLarge = TextStyle(\r\n        fontFamily = FontFamily.Default,\r\n        fontWeight = FontWeight.Normal,\r\n        fontSize = 16.sp,\r\n        lineHeight = 24.sp,\r\n        letterSpacing = 0.5.sp\r\n    )\r\n    /* Other default text styles to override\r\n    titleLarge = TextStyle(\r\n        fontFamily = FontFamily.Default,\r\n        fontWeight = FontWeight.Normal,\r\n        fontSize = 22.sp,\r\n        lineHeight = 28.sp,\r\n        letterSpacing = 0.sp\r\n    ),\r\n    labelSmall = TextStyle(\r\n        fontFamily = FontFamily.Default,\r\n        fontWeight = FontWeight.Medium,\r\n        fontSize = 11.sp,\r\n        lineHeight = 16.sp,\r\n        letterSpacing = 0.5.sp\r\n    )\r\n    */\r\n)",
+      "info": {
+        "size": 1021,
+        "last_modified": "2025-11-11T17:02:32.022108",
+        "mime_type": "text/plain",
+        "extension": ".kt"
+      }
+    }
+  ]
+}
