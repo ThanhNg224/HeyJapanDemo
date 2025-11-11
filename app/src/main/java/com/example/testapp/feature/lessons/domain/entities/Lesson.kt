@@ -1,0 +1,9 @@
+package com.example.testapp.feature.lessons.domain.entities
+
+data class Lesson(
+    val id: String,
+    val name: String,
+    val iconUrl: String?,
+    val rowIndex: Int
+)
+
