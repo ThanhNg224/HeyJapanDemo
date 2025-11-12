@@ -22,7 +22,7 @@ class LessonRowsAdapter(
         )
         return RowViewHolder(binding, onLessonClick)
     }
-
+// KHi nào onBindViewHolder được gọi đến
     override fun onBindViewHolder(holder: RowViewHolder, position: Int) {
         holder.bind(getItem(position))
     }

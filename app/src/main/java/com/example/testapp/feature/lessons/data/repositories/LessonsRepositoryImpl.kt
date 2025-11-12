@@ -11,7 +11,7 @@ import javax.inject.Inject
 
 class LessonsRepositoryImpl @Inject constructor(
     private val remoteDataSource: LessonsRemoteDataSource,
-    @IoDispatcher private val ioDispatcher: CoroutineDispatcher
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher
 ) : LessonsRepository {
 
     override suspend fun getLessons(language: String): Result<List<LessonRow>> = withContext(ioDispatcher) {

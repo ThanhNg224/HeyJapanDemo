@@ -14,7 +14,7 @@
         android:layout_height="110dp"
         android:scaleType="centerInside"
         android:padding="3dp"
-        app:contentPadding="16dp"
+        app:contentPadding="26dp"
         app:shapeAppearanceOverlay="@style/CircleImageView"
         app:strokeColor="@android:color/holo_green_dark"
         app:strokeWidth="3dp"
@@ -30,6 +30,7 @@
         android:maxLines="2"
         android:textColor="@android:color/black"
         android:textSize="12sp"
+        android:textStyle="bold"
         tools:text="Lesson Name" />
 
 </LinearLayout>

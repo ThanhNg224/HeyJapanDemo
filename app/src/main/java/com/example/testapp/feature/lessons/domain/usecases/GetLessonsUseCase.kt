@@ -7,7 +7,7 @@ import javax.inject.Inject
 class GetLessonsUseCase @Inject constructor(
     private val repository: LessonsRepository
 ) {
-    suspend operator fun invoke(language: String = "vn"): Result<List<LessonRow>> {
+    suspend operator fun invoke(language: String = "en"): Result<List<LessonRow>> {
         return repository.getLessons(language)
     }
 }
