@@ -1,6 +1,7 @@
 package com.example.testapp.feature.lessons.presentation.ui
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,8 +12,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.testapp.R
 import com.example.testapp.databinding.FragmentLessonsBinding
-import com.example.testapp.feature.lessons.domain.entities.Lesson
 import com.example.testapp.feature.lessons.presentation.adapter.LessonRowsAdapter
 import com.example.testapp.feature.lessons.presentation.viewmodel.LessonsUiState
 import com.example.testapp.feature.lessons.presentation.viewmodel.LessonsViewModel
@@ -66,6 +67,15 @@ class LessonsFragment : Fragment() {
         // Retry button click
         binding.buttonRetry.setOnClickListener {
             viewModel.retry()
+        }
+
+        // Switch to Fragment2 button
+        binding.buttonSwitchToFragment2.setOnClickListener {
+            Log.d("LessonsFragment", "Switching to LessonsFragment2")
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, LessonsFragment2())
+                .addToBackStack(null)
+                .commit()
         }
     }
 

@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Test App</string>
     <string name="retry">Retry</string>
+    <string name="switch_to_custom_view">Custom View</string>
 </resources>

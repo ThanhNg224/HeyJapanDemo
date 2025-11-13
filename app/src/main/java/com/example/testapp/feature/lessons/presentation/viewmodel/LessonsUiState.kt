@@ -7,7 +7,7 @@ sealed class LessonsUiState {
     object Loading : LessonsUiState()
     data class Success(val rows: List<LessonRow>) : LessonsUiState(){
         init {
-            Log.d("AllLessons", "Lessons loaded: $rows")
+            Log.d("LessonsUiState", "Success state initialized with ${rows.size} rows")
         }
     }
 
