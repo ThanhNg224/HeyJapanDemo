@@ -8,32 +8,61 @@ import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.testapp.R
 import com.example.testapp.databinding.ItemLessonIconBinding
+import com.example.testapp.databinding.ItemTestIconBinding
 import com.example.testapp.feature.lessons.domain.entities.Lesson
+import com.example.testapp.feature.lessons.domain.entities.LessonDisplayType
 
 class LessonIconAdapter(
     private val onLessonClick: (Lesson) -> Unit
-) : ListAdapter<Lesson, LessonIconAdapter.LessonViewHolder>(LessonDiffCallback()) {
+) : ListAdapter<Lesson, RecyclerView.ViewHolder>(LessonDiffCallback()) {
 
     private var itemWidth: Int = 0
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): LessonViewHolder {
-        val binding = ItemLessonIconBinding.inflate(
-            LayoutInflater.from(parent.context),
-            parent,
-            false
-        )
+    companion object {
+        private const val VIEW_TYPE_LESSON = 1
+        private const val VIEW_TYPE_TEST = 2
+    }
 
+    override fun getItemViewType(position: Int): Int {
+        return when (getItem(position).displayType) {
+            LessonDisplayType.LESSON -> VIEW_TYPE_LESSON
+            LessonDisplayType.TEST -> VIEW_TYPE_TEST
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         if (itemWidth == 0) {
             itemWidth = calculateItemWidth(parent)
         }
 
-        return LessonViewHolder(binding, onLessonClick, itemWidth)
+        return when (viewType) {
+            VIEW_TYPE_LESSON -> {
+                val binding = ItemLessonIconBinding.inflate(
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false
+                )
+                LessonViewHolder(binding, onLessonClick, itemWidth)
+            }
+            VIEW_TYPE_TEST -> {
+                val binding = ItemTestIconBinding.inflate(
+                    LayoutInflater.from(parent.context),
+                    parent,
+                    false
+                )
+                TestViewHolder(binding, onLessonClick, itemWidth)
+            }
+            else -> throw IllegalArgumentException("Unknown view type: $viewType")
+        }
     }
 
-    override fun onBindViewHolder(holder: LessonViewHolder, position: Int) {
-        holder.bind(getItem(position))
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        val item = getItem(position)
+        when (holder) {
+            is LessonViewHolder -> holder.bind(item)
+            is TestViewHolder -> holder.bind(item)
+        }
     }
-
 
     private fun calculateItemWidth(parent: ViewGroup): Int {
         val displayMetrics = parent.context.resources.displayMetrics
@@ -55,7 +84,7 @@ class LessonIconAdapter(
     class LessonViewHolder(
         private val binding: ItemLessonIconBinding,
         private val onLessonClick: (Lesson) -> Unit,
-        private val itemWidth: Int //tac dung private val
+        private val itemWidth: Int
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
@@ -84,6 +113,31 @@ class LessonIconAdapter(
                 error(R.drawable.ic_placeholder)
             }
 
+            binding.root.setOnClickListener {
+                onLessonClick(lesson)
+            }
+        }
+    }
+
+    class TestViewHolder(
+        private val binding: ItemTestIconBinding,
+        private val onLessonClick: (Lesson) -> Unit,
+        private val itemWidth: Int
+    ) : RecyclerView.ViewHolder(binding.root) {
+
+        init {
+            // Set dynamic width to match lesson items
+            val layoutParams = binding.testItemContainer.layoutParams
+            layoutParams.width = (1.2 * itemWidth).toInt()
+            binding.testItemContainer.layoutParams = layoutParams
+
+            // Request layout to ensure measurements are applied immediately
+            binding.root.requestLayout()
+        }
+
+        fun bind(lesson: Lesson) {
+            // The review pill icon and text are already in the layout
+            // Just set the click listener
             binding.root.setOnClickListener {
                 onLessonClick(lesson)
             }

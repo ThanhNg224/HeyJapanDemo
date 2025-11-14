@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/app/src/main/java/com/example/testapp/feature/lessons/data/datasources/remote/LessonsRemoteDataSource.kt">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/app/src/main/java/com/example/testapp/feature/lessons/data/datasources/remote/LessonsRemoteDataSource.kt" />
+              <option name="originalContent" value="package com.example.testapp.feature.lessons.data.datasources.remote&#10;&#10;import com.example.testapp.feature.lessons.data.models.LessonsResponse&#10;import javax.inject.Inject&#10;&#10;class LessonsRemoteDataSource @Inject constructor(&#10;    private val apiService: LessonsApiService&#10;) {&#10;    suspend fun fetchLessons(language: String): LessonsResponse {&#10;        val request = LessonsRequest(&#10;            language = language,&#10;            type = listOf(&quot;lesson&quot;, &quot;test&quot;)&#10;        )&#10;        return apiService.listLessons(request)&#10;    }&#10;}&#10;&#10;" />
+              <option name="updatedContent" value="package com.example.testapp.feature.lessons.data.datasources.remote&#10;&#10;import com.example.testapp.feature.lessons.data.models.LessonsResponse&#10;import javax.inject.Inject&#10;&#10;class LessonsRemoteDataSource @Inject constructor(&#10;    private val apiService: LessonsApiService&#10;) {&#10;    suspend fun fetchLessons(language: String): LessonsResponse {&#10;        val request = LessonsRequest(&#10;            language = language,&#10;            type = listOf(&quot;lesson&quot;, &quot;test&quot;)&#10;        )&#10;        return apiService.listLessons(request)&#10;    }&#10;}&#10;&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

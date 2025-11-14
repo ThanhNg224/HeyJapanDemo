@@ -18,9 +18,8 @@ class LessonsRepositoryImpl @Inject constructor(
         try {
             val response = remoteDataSource.fetchLessons(language)
 
-            // Filter and map lessons
+            // Map lessons and tests (no filtering by type)
             val lessons = response.lessons
-                ?.filter { it.type == "lesson" }
                 ?.mapNotNull { it.toEntity() }
                 ?: emptyList()
 

@@ -51,7 +51,6 @@ class CustomLessonRowsAdapter(
 
     fun shouldLoadMore(scrollY: Int, contentHeight: Int, viewHeight: Int): Boolean {
         if (isLoadingMore || !hasMoreRows) return false
-
         val bottom = contentHeight - viewHeight
         //  80%
         return scrollY >= bottom * 0.8
