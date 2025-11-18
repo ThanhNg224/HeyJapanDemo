@@ -10,6 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.testapp.core.presentation.viewmodel.SharedNavigationViewModel
+import com.example.testapp.core.util.applyStatusBarInsets
 import com.example.testapp.databinding.FragmentSearchBinding
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -33,6 +34,9 @@ class SearchFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Apply status bar insets to root view
+        binding.root.applyStatusBarInsets()
 
         // Observe selected lesson data from SharedViewModel
         observeSelectedLesson()
