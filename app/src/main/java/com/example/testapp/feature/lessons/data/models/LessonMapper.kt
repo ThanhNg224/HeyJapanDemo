@@ -4,20 +4,19 @@ import com.example.testapp.feature.lessons.domain.entities.Lesson
 import com.example.testapp.feature.lessons.domain.entities.LessonDisplayType
 
 fun LessonDto.toEntity(): Lesson? {
-    // indexMap is required for all items
+
     if (indexMap == null) {
         return null
     }
     
     return when (type) {
         "lesson" -> {
-            // For lesson type, keyId and name are required
-            if (keyId == null || lessonName == null) {
+            if (id == null || lessonName == null) {
                 return null
             }
 
             Lesson(
-                id = keyId,
+                id = id,
                 name = lessonName,
                 iconUrl = iconShow,
                 rowIndex = indexMap,
@@ -25,13 +24,11 @@ fun LessonDto.toEntity(): Lesson? {
             )
         }
         "test" -> {
-            // For test type, generate ID from indexMap if keyId is null
-            val testId = keyId?.takeIf { it.isNotBlank() } ?: "test_$indexMap"
-
+            val testId = id?.takeIf { it.isNotBlank() } ?: "test_$indexMap"
             Lesson(
                 id = testId,
                 name = "Review",
-                iconUrl = null, // We'll use a local drawable
+                iconUrl = null, // No icon
                 rowIndex = indexMap,
                 displayType = LessonDisplayType.TEST
             )

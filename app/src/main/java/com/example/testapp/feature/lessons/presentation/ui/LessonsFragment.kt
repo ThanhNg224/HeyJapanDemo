@@ -5,14 +5,17 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.testapp.MainActivity
 import com.example.testapp.R
+import com.example.testapp.core.presentation.viewmodel.SharedNavigationViewModel
 import com.example.testapp.databinding.FragmentLessonsBinding
 import com.example.testapp.feature.lessons.presentation.adapter.LessonRowsAdapter
 import com.example.testapp.feature.lessons.presentation.viewmodel.LessonsUiState
@@ -27,22 +30,17 @@ class LessonsFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: LessonsViewModel by viewModels()
+    private val sharedViewModel: SharedNavigationViewModel by activityViewModels()
 
     private val rowsAdapter by lazy {
         LessonRowsAdapter { lesson ->
-            // Handle lesson click - navigate with lesson id and name
-            Toast.makeText(
-                requireContext(),
-                "Lesson clicked: ${lesson.name} (ID: ${lesson.id})",
-                Toast.LENGTH_SHORT
-            ).show()
-            // TODO: Navigate to lesson detail screen
-            // findNavController().navigate(
-            //     LessonsFragmentDirections.actionLessonsFragmentToLessonDetailFragment(
-            //         lessonId = lesson.id,
-            //         lessonName = lesson.name
-            //     )
-            // )
+            sharedViewModel.selectLesson(
+                SharedNavigationViewModel.LessonDisplayData(
+                    id = lesson.id,
+                    name = lesson.name,
+                    iconUrl = lesson.iconUrl
+                )
+            )
         }
     }
 
@@ -60,6 +58,7 @@ class LessonsFragment : Fragment() {
 
         setupRecyclerView()
         observeUiState()
+        observeNavigationEvents()
 
         // Load lessons
         viewModel.loadLessons()
@@ -69,13 +68,26 @@ class LessonsFragment : Fragment() {
             viewModel.retry()
         }
 
-        // Switch to Fragment2 button
-        binding.buttonSwitchToFragment2.setOnClickListener {
-            Log.d("LessonsFragment", "Switching to LessonsFragment2")
-            requireActivity().supportFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, LessonsFragment2())
-                .addToBackStack(null)
-                .commit()
+//        // Switch to Fragment2 button
+//        binding.buttonSwitchToFragment2.setOnClickListener {
+//            Log.d("LessonsFragment", "Switching to LessonsFragment2")
+//            findNavController().navigate(R.id.action_lessonsFragment_to_lessonsFragment2)
+//        }
+    }
+
+    private fun observeNavigationEvents() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                sharedViewModel.navigationEvent.collect { event ->
+                    when (event) {
+                        is SharedNavigationViewModel.NavigationEvent.NavigateToSearch -> {
+                            (requireActivity() as? MainActivity)?.switchToSearchTab()
+                            sharedViewModel.clearNavigationEvent()
+                        }
+                        null -> {}
+                    }
+                }
+            }
         }
     }
 

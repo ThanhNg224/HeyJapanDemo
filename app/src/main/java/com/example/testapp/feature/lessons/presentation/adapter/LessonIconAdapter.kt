@@ -84,7 +84,7 @@ class LessonIconAdapter(
     class LessonViewHolder(
         private val binding: ItemLessonIconBinding,
         private val onLessonClick: (Lesson) -> Unit,
-        private val itemWidth: Int
+        itemWidth: Int
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
@@ -122,7 +122,7 @@ class LessonIconAdapter(
     class TestViewHolder(
         private val binding: ItemTestIconBinding,
         private val onLessonClick: (Lesson) -> Unit,
-        private val itemWidth: Int
+        itemWidth: Int
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
@@ -136,8 +136,6 @@ class LessonIconAdapter(
         }
 
         fun bind(lesson: Lesson) {
-            // The review pill icon and text are already in the layout
-            // Just set the click listener
             binding.root.setOnClickListener {
                 onLessonClick(lesson)
             }

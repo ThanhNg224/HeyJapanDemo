@@ -1,5 +1,6 @@
 package com.example.testapp.feature.lessons.domain.usecases
 
+import android.util.Log
 import com.example.testapp.feature.lessons.domain.entities.LessonRow
 import com.example.testapp.feature.lessons.domain.repositories.LessonsRepository
 import javax.inject.Inject
