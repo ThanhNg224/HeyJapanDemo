@@ -1,18 +1,39 @@
 package com.example.testapp.feature.lessons.data.models
 
 import com.example.testapp.feature.lessons.domain.entities.Lesson
+import com.example.testapp.feature.lessons.domain.entities.LessonDisplayType
 
 fun LessonDto.toEntity(): Lesson? {
-    // Skip if required fields are null
-    if (lessonName == null || indexMap == null || keyId == null) {
+
+    if (indexMap == null) {
         return null
     }
     
-    return Lesson(
-        id = keyId,
-        name = lessonName,
-        iconUrl = iconShow,
-        rowIndex = indexMap
-    )
+    return when (type) {
+        "lesson" -> {
+            if (id == null || lessonName == null) {
+                return null
+            }
+
+            Lesson(
+                id = id,
+                name = lessonName,
+                iconUrl = iconShow,
+                rowIndex = indexMap,
+                displayType = LessonDisplayType.LESSON
+            )
+        }
+        "test" -> {
+            val testId = id?.takeIf { it.isNotBlank() } ?: "test_$indexMap"
+            Lesson(
+                id = testId,
+                name = "Review",
+                iconUrl = null, // No icon
+                rowIndex = indexMap,
+                displayType = LessonDisplayType.TEST
+            )
+        }
+        else -> null // Skip unknown types
+    }
 }
 

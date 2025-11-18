@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_lessons"
+    app:startDestination="@id/lessonsFragment">
+
+    <fragment
+        android:id="@+id/lessonsFragment"
+        android:name="com.example.testapp.feature.lessons.presentation.ui.LessonsFragment"
+        android:label="Lessons">
+        <action
+            android:id="@+id/action_lessonsFragment_to_lessonsFragment2"
+            app:destination="@id/lessonsFragment2" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/lessonsFragment2"
+        android:name="com.example.testapp.feature.lessons.presentation.ui.LessonsFragment2"
+        android:label="Lessons 2" />
+
+</navigation>
+

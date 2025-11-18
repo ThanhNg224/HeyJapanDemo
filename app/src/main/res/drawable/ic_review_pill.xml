@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Green rounded pill background -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#58CC02"/>
+            <corners android:radius="100dp"/>
+        </shape>
+    </item>
+
+    <!-- Content layer with icon and text -->
+    <item
+        android:left="16dp"
+        android:right="16dp"
+        android:top="8dp"
+        android:bottom="8dp">
+        <layer-list>
+            <!-- White circle for key icon background -->
+            <item
+                android:width="32dp"
+                android:height="32dp"
+                android:gravity="left|center_vertical">
+                <shape android:shape="oval">
+                    <solid android:color="#FFFFFF"/>
+                </shape>
+            </item>
+
+            <!-- Key icon would go here - using a simple shape as placeholder -->
+            <item
+                android:width="20dp"
+                android:height="20dp"
+                android:gravity="left|center_vertical"
+                android:left="6dp">
+                <shape android:shape="oval">
+                    <solid android:color="#FFC800"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</layer-list>
+
