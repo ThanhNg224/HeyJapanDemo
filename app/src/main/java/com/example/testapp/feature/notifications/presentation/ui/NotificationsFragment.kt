@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import com.example.testapp.core.util.applyStatusBarInsets
 import com.example.testapp.databinding.FragmentNotificationsBinding
 
 class NotificationsFragment : Fragment() {
@@ -19,6 +20,13 @@ class NotificationsFragment : Fragment() {
     ): View {
         _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Apply status bar insets to root view
+        binding.root.applyStatusBarInsets()
     }
 
     override fun onDestroyView() {

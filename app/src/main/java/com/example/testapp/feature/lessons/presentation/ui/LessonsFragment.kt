@@ -1,7 +1,6 @@
 package com.example.testapp.feature.lessons.presentation.ui
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,11 +10,10 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.testapp.MainActivity
-import com.example.testapp.R
 import com.example.testapp.core.presentation.viewmodel.SharedNavigationViewModel
+import com.example.testapp.core.util.applyStatusBarInsets
 import com.example.testapp.databinding.FragmentLessonsBinding
 import com.example.testapp.feature.lessons.presentation.adapter.LessonRowsAdapter
 import com.example.testapp.feature.lessons.presentation.viewmodel.LessonsUiState
@@ -55,6 +53,9 @@ class LessonsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // Apply status bar insets to root view
+        binding.root.applyStatusBarInsets()
 
         setupRecyclerView()
         observeUiState()
