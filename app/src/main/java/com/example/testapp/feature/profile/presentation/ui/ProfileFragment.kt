@@ -38,6 +38,10 @@ class ProfileFragment : Fragment() {
             findNavController().navigate(R.id.action_profileFragment_to_paymentMethodsFragment)
         }
 
+        binding.itemDownloadManager.setOnClickListener {
+            findNavController().navigate(R.id.action_profileFragment_to_downloadManagerFragment)
+        }
+
         // Other items can be implemented later
         binding.itemAccountSettings.setOnClickListener {
             // Navigate to account settings
