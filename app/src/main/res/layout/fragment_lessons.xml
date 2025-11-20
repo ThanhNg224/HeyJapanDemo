@@ -6,15 +6,19 @@
     android:layout_height="match_parent"
     android:background="@android:color/white">
 
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recycler_lesson_rows"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:clipToPadding="false"
-        android:padding="16dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:paddingBottom="16dp"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         tools:listitem="@layout/item_row_lessons" />
+
 
     <ProgressBar
         android:id="@+id/progress_bar"
@@ -56,6 +60,15 @@
             android:layout_marginTop="16dp"
             android:text="@string/retry" />
     </LinearLayout>
+
+<!--    <com.google.android.material.button.MaterialButton-->
+<!--        android:id="@+id/button_switch_to_fragment2"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_margin="16dp"-->
+<!--        android:text="@string/switch_to_custom_view"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent" />-->
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">Test App</string>
     <string name="retry">Retry</string>
+    <string name="switch_to_custom_view">Custom View</string>
+    <string name="test_icon_description">Review test icon</string>
+    <string name="back">Back</string>
 </resources>

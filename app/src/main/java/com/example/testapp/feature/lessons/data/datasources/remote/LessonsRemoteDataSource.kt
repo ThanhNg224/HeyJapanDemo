@@ -7,8 +7,11 @@ class LessonsRemoteDataSource @Inject constructor(
     private val apiService: LessonsApiService
 ) {
     suspend fun fetchLessons(language: String): LessonsResponse {
-        val requestBody = mapOf("language" to language)
-        return apiService.listLessons(requestBody)
+        val request = LessonsRequest(
+            language = language,
+            type = listOf("lesson", "test")
+        )
+        return apiService.listLessons(request)
     }
 }
 

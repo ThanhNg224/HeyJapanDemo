@@ -4,6 +4,7 @@ data class Lesson(
     val id: String,
     val name: String,
     val iconUrl: String?,
-    val rowIndex: Int
+    val rowIndex: Int,
+    val displayType: LessonDisplayType = LessonDisplayType.LESSON
 )
 
