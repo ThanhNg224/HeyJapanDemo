@@ -81,15 +81,13 @@ class DownloadManagerFragment : Fragment() {
     }
 
     private fun renderUiState(state: com.example.testapp.feature.downloads.presentation.viewmodel.DownloadsUiState) {
-
-        // Error state
+//error
         if (state.error != null) {
             Snackbar.make(binding.root, state.error, Snackbar.LENGTH_LONG)
                 .setAction("Retry") { viewModel.retry() }
                 .show()
         }
-
-        // Update header progress text - show count of downloading items only
+// header download progress
         val downloadingCount = state.lessons.count { it.status == com.example.testapp.feature.downloads.domain.entities.DownloadStatusUi.DOWNLOADING }
         if (downloadingCount > 0) {
             binding.textDownloadProgress.isVisible = true
@@ -98,16 +96,11 @@ class DownloadManagerFragment : Fragment() {
             binding.textDownloadProgress.isVisible = false
         }
 
-        // Update lessons list
+// Update list
         adapter.submitList(state.lessons)
 
-        // Update Download All button
         binding.fabDownloadAll.isEnabled = !state.isDownloadingAll
-        binding.fabDownloadAll.text = if (state.isDownloadingAll) {
-            "Downloading All..."
-        } else {
-            "Download All"
-        }
+
 
         // Show/hide empty state
         binding.textEmptyState.isVisible = state.lessons.isEmpty() && !state.isLoading

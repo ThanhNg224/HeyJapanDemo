@@ -49,27 +49,48 @@ class DownloadLessonsAdapter(
                     binding.buttonDownload.visibility = android.view.View.VISIBLE
                     binding.progressContainer.visibility = android.view.View.GONE
                     binding.buttonDownload.setImageResource(android.R.drawable.stat_sys_download)
+                    binding.buttonDownload.setColorFilter(
+                        binding.root.context.getColor(R.color.green),
+                        android.graphics.PorterDuff.Mode.SRC_IN
+                    )
                     binding.buttonDownload.contentDescription = "Download"
+
+                    binding.cardContainer.setCardBackgroundColor(
+                        binding.root.context.getColor(android.R.color.white)
+                    )
                 }
                 DownloadStatusUi.DOWNLOADING -> {
                     binding.buttonDownload.visibility = android.view.View.GONE
                     binding.progressContainer.visibility = android.view.View.VISIBLE
 
-                    // Update circular progress
+
                     binding.progressDownload.progress = lesson.progress
 
-                    // Update percentage text
+
                     binding.textProgress.text = "${lesson.progress}%"
+
+                    binding.cardContainer.setCardBackgroundColor(
+                        binding.root.context.getColor(android.R.color.white)
+                    )
                 }
                 DownloadStatusUi.DOWNLOADED -> {
                     binding.buttonDownload.visibility = android.view.View.VISIBLE
                     binding.progressContainer.visibility = android.view.View.GONE
-                    binding.buttonDownload.setImageResource(android.R.drawable.ic_menu_delete)
+                    binding.buttonDownload.setImageResource(R.drawable.ic_delete)
+                    binding.buttonDownload.setColorFilter(
+                        binding.root.context.getColor(R.color.grey_600),
+                        android.graphics.PorterDuff.Mode.SRC_IN
+                    )
                     binding.buttonDownload.contentDescription = "Delete"
+
+                    binding.cardContainer.setCardBackgroundColor(
+                        binding.root.context.getColor(R.color.light_green)
+                    )
                 }
             }
 
-            binding.buttonDownload.setOnClickListener {
+
+            binding.itemContainer.setOnClickListener {
                 onDownloadClick(lesson.id)
             }
         }

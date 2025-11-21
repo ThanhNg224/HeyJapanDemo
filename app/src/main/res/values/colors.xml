@@ -10,7 +10,10 @@
     <color name="blue_200">#FF2196F3</color>
     <color name="blue_500">#FF3F5BF4</color>
     <color name="blue_700">#FF303F9F</color>
-    <color name="green">#296334</color>>
+    <color name="green">#296334</color>
+    <color name="light_green">#e1ebd9</color>>
+    <color name="grey_200">#FFEEEEEE</color>
+    <color name="grey_600">#FF757575</color>
 
     <!-- Bottom Navigation colors -->
     <color name="bottom_nav_selected">#FF6200EE</color>

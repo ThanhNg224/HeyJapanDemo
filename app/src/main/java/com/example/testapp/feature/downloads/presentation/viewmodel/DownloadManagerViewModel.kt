@@ -3,25 +3,30 @@ package com.example.testapp.feature.downloads.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.testapp.feature.downloads.domain.entities.DownloadStatusUi
-import com.example.testapp.feature.downloads.domain.entities.DownloadableLesson
-import com.example.testapp.feature.lessons.domain.entities.LessonDisplayType
-import com.example.testapp.feature.lessons.domain.usecases.GetLessonsUseCase
+import com.example.testapp.feature.downloads.domain.usecases.DeleteDownloadedLessonUseCase
+import com.example.testapp.feature.downloads.domain.usecases.DownloadLessonUseCase
+import com.example.testapp.feature.downloads.domain.usecases.GetLessonsWithDownloadInfoUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class DownloadManagerViewModel @Inject constructor(
-    private val getLessonsUseCase: GetLessonsUseCase
+    private val getLessonsWithDownloadInfoUseCase: GetLessonsWithDownloadInfoUseCase,
+    private val downloadLessonUseCase: DownloadLessonUseCase,
+    private val deleteDownloadedLessonUseCase: DeleteDownloadedLessonUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DownloadsUiState())
     val uiState: StateFlow<DownloadsUiState> = _uiState.asStateFlow()
+
+    private val downloadJobs = mutableMapOf<String, Job>()
 
     init {
         loadLessons()
@@ -31,24 +36,15 @@ class DownloadManagerViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
 
-            getLessonsUseCase(language)
-                .onSuccess { rows ->
-                    val allLessons = rows.flatMap { row -> row.lessons }
-                        .filter { it.displayType == LessonDisplayType.LESSON }
-                    val downloadableLessons = allLessons.map { lesson ->
-                        DownloadableLesson(
-                            id = lesson.id,
-                            name = lesson.name,
-                            iconUrl = lesson.iconUrl,
-                            status = DownloadStatusUi.NOT_DOWNLOADED,
-                            progress = 0
-                        )
-                    }
+            getLessonsWithDownloadInfoUseCase(language)
+                .onSuccess { downloadableLessons ->
                     _uiState.update {
                         it.copy(
                             lessons = downloadableLessons,
                             totalCount = downloadableLessons.size,
-                            completedCount = 0,
+                            completedCount = downloadableLessons.count { lesson ->
+                                lesson.status == DownloadStatusUi.DOWNLOADED
+                            },
                             isLoading = false
                         )
                     }
@@ -67,38 +63,76 @@ class DownloadManagerViewModel @Inject constructor(
     fun onDownloadClicked(lessonId: String) {
         viewModelScope.launch {
             val currentLessons = _uiState.value.lessons
-            val lessonIndex = currentLessons.indexOfFirst { it.id == lessonId }
-            if (lessonIndex == -1) return@launch
-
-            val lesson = currentLessons[lessonIndex]
+            val lesson = currentLessons.find { it.id == lessonId } ?: return@launch
 
             when (lesson.status) {
                 DownloadStatusUi.NOT_DOWNLOADED -> {
-                    // Start download with progressive updates
-                    updateLessonStatus(lessonId, DownloadStatusUi.DOWNLOADING, 0)
-                    updateDownloadingState()
 
-                    // Simulate progressive download: 0% -> 100%
-                    for (progress in 1..100 step 5) {
-                        delay(100) // Update every 100ms
-                        updateLessonProgress(lessonId, progress)
+                    val job = launch {
+                        downloadLessonUseCase(lessonId).collect { downloadInfo ->
+                            // Map domain model to UI model and update state
+                            updateLessonFromDownloadInfo(downloadInfo)
+                            updateDownloadingState()
+                        }
                     }
-
-                    // Complete download
-                    updateLessonStatus(lessonId, DownloadStatusUi.DOWNLOADED, 100)
-                    updateDownloadingState()
+                    downloadJobs[lessonId] = job
                 }
                 DownloadStatusUi.DOWNLOADING -> {
-                    // Cancel download (reset to not downloaded)
-                    updateLessonStatus(lessonId, DownloadStatusUi.NOT_DOWNLOADED, 0)
+
+                    downloadJobs[lessonId]?.cancel()
+                    downloadJobs.remove(lessonId)
+
+
+                    resetLessonToNotDownloaded(lessonId)
                     updateDownloadingState()
                 }
                 DownloadStatusUi.DOWNLOADED -> {
-                    // Delete/remove download (reset to not downloaded)
-                    updateLessonStatus(lessonId, DownloadStatusUi.NOT_DOWNLOADED, 0)
-                    updateDownloadingState()
+
+                    deleteDownloadedLessonUseCase(lessonId)
+                        .onSuccess {
+                            resetLessonToNotDownloaded(lessonId)
+                            updateDownloadingState()
+                        }
+                        .onFailure {
+                            _uiState.update { state ->
+                                state.copy(error = "Failed to delete lesson")
+                            }
+                        }
                 }
             }
+        }
+    }
+
+    private fun updateLessonFromDownloadInfo(downloadInfo: com.example.testapp.feature.downloads.domain.entities.LessonDownloadInfo) {
+        _uiState.update { state ->
+            val updatedLessons = state.lessons.map { lesson ->
+                if (lesson.id == downloadInfo.lessonId) {
+                    lesson.copy(
+                        status = mapDownloadStatusToUi(downloadInfo.status),
+                        progress = downloadInfo.progress
+                    )
+                } else {
+                    lesson
+                }
+            }
+
+            val completedCount = updatedLessons.count { it.status == DownloadStatusUi.DOWNLOADED }
+
+            state.copy(
+                lessons = updatedLessons,
+                completedCount = completedCount
+            )
+        }
+    }
+
+    private fun mapDownloadStatusToUi(status: com.example.testapp.feature.downloads.domain.entities.DownloadStatus): DownloadStatusUi {
+        return when (status) {
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.NOT_DOWNLOADED,
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.FAILED -> DownloadStatusUi.NOT_DOWNLOADED
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.FETCHING_DETAIL,
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.DOWNLOADING_ZIP,
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.UNZIPPING -> DownloadStatusUi.DOWNLOADING
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.COMPLETED -> DownloadStatusUi.DOWNLOADED
         }
     }
 
@@ -118,36 +152,19 @@ class DownloadManagerViewModel @Inject constructor(
                 return@launch
             }
 
-            // Set all to downloading with 0% progress
-            val updatedLessons = currentLessons.map { lesson ->
-                if (lesson.status == DownloadStatusUi.NOT_DOWNLOADED) {
-                    lesson.copy(status = DownloadStatusUi.DOWNLOADING, progress = 0)
-                } else {
-                    lesson
-                }
-            }
-            _uiState.update { state ->
-                state.copy(
-                    lessons = updatedLessons,
-                    hasOngoingDownload = true
-                )
-            }
 
-            // Download each lesson with progressive updates
             notDownloadedLessons.forEach { lesson ->
-                // Launch parallel downloads for each lesson
-                launch {
-                    // Simulate progressive download: 0% -> 100%
-                    for (progress in 1..100 step 5) {
-                        delay(75) // Update every 75ms (faster for batch)
-                        updateLessonProgress(lesson.id, progress)
+                val job = launch {
+                    downloadLessonUseCase(lesson.id).collect { downloadInfo ->
+                        updateLessonFromDownloadInfo(downloadInfo)
+                        updateDownloadingState()
                     }
-                    updateLessonStatus(lesson.id, DownloadStatusUi.DOWNLOADED, 100)
                 }
+                downloadJobs[lesson.id] = job
             }
 
             // Wait for all downloads to complete
-            delay(2000) // Approximate time for all to complete
+            downloadJobs.values.joinAll()
 
             _uiState.update {
                 it.copy(
@@ -158,11 +175,14 @@ class DownloadManagerViewModel @Inject constructor(
         }
     }
 
-    private fun updateLessonStatus(lessonId: String, newStatus: DownloadStatusUi, progress: Int) {
+    private fun resetLessonToNotDownloaded(lessonId: String) {
         _uiState.update { state ->
             val updatedLessons = state.lessons.map { lesson ->
                 if (lesson.id == lessonId) {
-                    lesson.copy(status = newStatus, progress = progress)
+                    lesson.copy(
+                        status = DownloadStatusUi.NOT_DOWNLOADED,
+                        progress = 0
+                    )
                 } else {
                     lesson
                 }
@@ -173,20 +193,6 @@ class DownloadManagerViewModel @Inject constructor(
                 lessons = updatedLessons,
                 completedCount = completedCount
             )
-        }
-    }
-
-    private fun updateLessonProgress(lessonId: String, progress: Int) {
-        _uiState.update { state ->
-            val updatedLessons = state.lessons.map { lesson ->
-                if (lesson.id == lessonId && lesson.status == DownloadStatusUi.DOWNLOADING) {
-                    lesson.copy(progress = progress)
-                } else {
-                    lesson
-                }
-            }
-
-            state.copy(lessons = updatedLessons)
         }
     }
 
