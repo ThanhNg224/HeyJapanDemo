@@ -1,0 +1,19 @@
+package com.example.demoHeyJapan.feature.lessons.data.models
+
+import com.google.gson.annotations.SerializedName
+
+data class LessonDto(
+    @SerializedName("id")
+    val id: String?,
+    @SerializedName("id_count_lesson")
+    val idCountLesson: Int?,
+    @SerializedName("lesson_name")
+    val lessonName: String?,
+    @SerializedName("type")
+    val type: String?,
+    @SerializedName("icon_show")
+    val iconShow: String?,
+    @SerializedName("index_map")
+    val indexMap: Int?,
+)
+

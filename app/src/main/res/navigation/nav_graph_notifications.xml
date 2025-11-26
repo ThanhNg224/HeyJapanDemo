@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/notificationsFragment"
-        android:name="com.example.testapp.feature.notifications.presentation.ui.NotificationsFragment"
+        android:name="demoHeyJapan.feature.notifications.presentation.ui.NotificationsFragment"
         android:label="Notifications" />
 
 </navigation>

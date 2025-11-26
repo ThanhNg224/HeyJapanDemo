@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/profileFragment"
-        android:name="com.example.testapp.feature.profile.presentation.ui.ProfileFragment"
+        android:name="demoHeyJapan.feature.profile.presentation.ui.ProfileFragment"
         android:label="Profile">
         <action
             android:id="@+id/action_profileFragment_to_paymentMethodsFragment"
@@ -18,12 +18,12 @@
 
     <fragment
         android:id="@+id/paymentMethodsFragment"
-        android:name="com.example.testapp.feature.payment.presentation.ui.PaymentMethodsFragment"
+        android:name="demoHeyJapan.feature.payment.presentation.ui.PaymentMethodsFragment"
         android:label="Payment Methods" />
 
     <fragment
         android:id="@+id/downloadManagerFragment"
-        android:name="com.example.testapp.feature.downloads.presentation.ui.DownloadManagerFragment"
+        android:name="demoHeyJapan.feature.downloads.presentation.ui.DownloadManagerFragment"
         android:label="Download Manager" />
 
 </navigation>

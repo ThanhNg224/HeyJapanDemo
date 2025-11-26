@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/lessonsFragment"
-        android:name="com.example.testapp.feature.lessons.presentation.ui.LessonsFragment"
+        android:name="demoHeyJapan.feature.lessons.presentation.ui.LessonsFragment"
         android:label="Lessons">
         <action
             android:id="@+id/action_lessonsFragment_to_lessonsFragment2"
@@ -15,7 +15,7 @@
 
     <fragment
         android:id="@+id/lessonsFragment2"
-        android:name="com.example.testapp.feature.lessons.presentation.ui.LessonsFragment2"
+        android:name="demoHeyJapan.feature.lessons.presentation.ui.LessonsFragment2"
         android:label="Lessons 2" />
 
 </navigation>
