@@ -1,5 +1,7 @@
 package com.example.testapp.feature.downloads.data.remote
 
+import com.example.testapp.feature.downloads.data.models.toEntity
+import com.example.testapp.feature.downloads.domain.entities.LessonDetail
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.InputStream
@@ -10,11 +12,11 @@ class LessonDownloadRemoteDataSource @Inject constructor(
     private val apiService: LessonDownloadApiService
 ) {
 
-    suspend fun fetchLessonDetail(lessonId: String): Result<LessonDetailResponse> {
+    suspend fun fetchLessonDetail(lessonId: String): Result<LessonDetail> {
         return withContext(Dispatchers.IO) {
             try {
-                val wrapper = apiService.getLessonDetail(lessonId)
-                Result.success(wrapper.Lessons)
+                val wrapperDto = apiService.getLessonDetail(lessonId)
+                Result.success(wrapperDto.Lessons.toEntity())
             } catch (e: Exception) {
                 Result.failure(e)
             }

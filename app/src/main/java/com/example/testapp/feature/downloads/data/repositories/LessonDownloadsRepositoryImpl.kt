@@ -42,7 +42,7 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
             // Fetch lesson detail
             val detailResult = remoteDataSource.fetchLessonDetail(lessonId)
             if (detailResult.isFailure) {
-                handleFailure(lessonId, detailResult.exceptionOrNull())
+                handleFailure(lessonId)
                 return@flow
             }
 
@@ -52,15 +52,15 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
             val detailJsonPath = fileStorageService.getDetailJsonPath(lessonId)
             val jsonContent = """
                 {
-                    "_id": "${detailResponse._id}",
-                    "id_count_lesson": ${detailResponse.id_count_lesson},
-                    "lesson_name": "${detailResponse.lesson_name}",
+                    "_id": "${detailResponse.id}",
+                    "id_count_lesson": ${detailResponse.idCountLesson},
+                    "lesson_name": "${detailResponse.lessonName}",
                     "type": "${detailResponse.type}",
                     "language": "${detailResponse.language}",
                     "version": ${detailResponse.version},
-                    "link_data": "${detailResponse.link_data}",
-                    "icon_show": "${detailResponse.icon_show ?: ""}",
-                    "icon_hidden": "${detailResponse.icon_hidden ?: ""}"
+                    "link_data": "${detailResponse.linkData}",
+                    "icon_show": "${detailResponse.iconShow ?: ""}",
+                    "icon_hidden": "${detailResponse.iconHidden ?: ""}"
                 }
             """.trimIndent()
 
@@ -81,10 +81,10 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
 
             // Download zip with progress
             val zipPath = fileStorageService.getZipPath(lessonId)
-            val downloadResult = remoteDataSource.downloadLessonZip(detailResponse.link_data)
+            val downloadResult = remoteDataSource.downloadLessonZip(detailResponse.linkData)
 
             if (downloadResult.isFailure) {
-                handleFailure(lessonId, downloadResult.exceptionOrNull())
+                handleFailure(lessonId)
                 return@flow
             }
 
@@ -94,6 +94,9 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
             val zipFile = java.io.File(zipPath)
             zipFile.outputStream().use { outputStream ->
                 var downloaded = 0L
+                var lastEmittedBytes = 0L
+                var lastEmittedProgress = 10
+                val emitThresholdBytes = 50 * 1024
                 val buffer = ByteArray(8192)
                 var bytesRead: Int
 
@@ -101,14 +104,19 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
                     outputStream.write(buffer, 0, bytesRead)
                     downloaded += bytesRead
 
-
                     val zipProgress = if (contentLength > 0) {
                         10 + ((downloaded.toFloat() / contentLength) * 70).toInt()
                     } else {
-                        50
+                        // fallback when content length is unknown: advance slowly based on bytes
+                        10 + (downloaded / 1024).coerceAtMost(70).toInt()
                     }
 
-                    if (downloaded % (1024 * 100) == 0L) { // Update every 100KB
+                    val shouldEmit = (zipProgress > lastEmittedProgress) ||
+                        (downloaded - lastEmittedBytes >= emitThresholdBytes)
+
+                    if (shouldEmit) {
+                        lastEmittedProgress = zipProgress
+                        lastEmittedBytes = downloaded
                         dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, zipProgress)
                         emit(zipInfo.copy(progress = zipProgress, zipPath = zipPath))
                     }
@@ -118,7 +126,7 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
             emit(zipInfo.copy(progress = 80, zipPath = zipPath))
             dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, 80)
 
-            // Stage 3: UNZIPPING (80-100%)
+            //UNZIPPING (80-100%)
             val unzipInfo = LessonDownloadInfo(
                 lessonId = lessonId,
                 status = DownloadStatus.UNZIPPING,
@@ -148,18 +156,27 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
             dao.insert(completedInfo.toEntity())
             emit(completedInfo)
 
-        } catch (e: Exception) {
-            handleFailure(lessonId, e)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+
+            try {
+                withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
+                    dao.deleteById(lessonId)
+                }
+            } catch (_: Exception) {
+            }
+            throw e
+        } catch (_: Exception) {
+            handleFailure(lessonId)
         }
     }.flowOn(Dispatchers.IO)
 
     override suspend fun deleteLesson(lessonId: String): Result<Unit> {
         return withContext(Dispatchers.IO) {
             try {
-                // Delete from Room
+
                 dao.deleteById(lessonId)
 
-                // Delete files
+
                 fileStorageService.deleteLessonFiles(lessonId)
 
                 Result.success(Unit)
@@ -175,7 +192,7 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
         }
     }
 
-    private suspend fun handleFailure(lessonId: String, exception: Throwable?) {
+    private suspend fun handleFailure(lessonId: String) {
         val failedInfo = LessonDownloadInfo(
             lessonId = lessonId,
             status = DownloadStatus.FAILED,

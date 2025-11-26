@@ -78,13 +78,16 @@ class DownloadManagerViewModel @Inject constructor(
                     downloadJobs[lessonId] = job
                 }
                 DownloadStatusUi.DOWNLOADING -> {
-
+                    // Cancel the download job
                     downloadJobs[lessonId]?.cancel()
                     downloadJobs.remove(lessonId)
 
-
                     resetLessonToNotDownloaded(lessonId)
                     updateDownloadingState()
+
+                    launch {
+                        deleteDownloadedLessonUseCase(lessonId)
+                    }
                 }
                 DownloadStatusUi.DOWNLOADED -> {
 
@@ -152,6 +155,7 @@ class DownloadManagerViewModel @Inject constructor(
                 return@launch
             }
 
+            val jobsList = mutableListOf<Job>()
 
             notDownloadedLessons.forEach { lesson ->
                 val job = launch {
@@ -161,10 +165,11 @@ class DownloadManagerViewModel @Inject constructor(
                     }
                 }
                 downloadJobs[lesson.id] = job
+                jobsList.add(job)
             }
 
-            // Wait for all downloads to complete
-            downloadJobs.values.joinAll()
+
+            jobsList.joinAll()
 
             _uiState.update {
                 it.copy(
@@ -201,6 +206,52 @@ class DownloadManagerViewModel @Inject constructor(
             val hasOngoing = state.lessons.any { it.status == DownloadStatusUi.DOWNLOADING }
             state.copy(hasOngoingDownload = hasOngoing)
         }
+    }
+
+    fun cancelAllDownloads() {
+        // Get list of downloading lessons for cleanup
+        val downloadingLessonIds = _uiState.value.lessons
+            .filter { it.status == DownloadStatusUi.DOWNLOADING }
+            .map { it.id }
+
+        val jobsToCancel = downloadJobs.values.toList()
+
+
+        jobsToCancel.forEach { job ->
+            job.cancel()
+        }
+        downloadJobs.clear()
+
+        _uiState.update { state ->
+            val updatedLessons = state.lessons.map { lesson ->
+                if (lesson.status == DownloadStatusUi.DOWNLOADING) {
+                    lesson.copy(
+                        status = DownloadStatusUi.NOT_DOWNLOADED,
+                        progress = 0
+                    )
+                } else {
+                    lesson
+                }
+            }
+
+            state.copy(
+                lessons = updatedLessons,
+                hasOngoingDownload = false,
+                isDownloadingAll = false
+            )
+        }
+
+        viewModelScope.launch {
+            downloadingLessonIds.forEach { lessonId ->
+                deleteDownloadedLessonUseCase(lessonId)
+            }
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        downloadJobs.values.forEach { it.cancel() }
+        downloadJobs.clear()
     }
 
     fun retry() {

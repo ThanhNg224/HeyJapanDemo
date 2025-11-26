@@ -1,7 +1,10 @@
 package com.example.testapp.feature.downloads.presentation.adapter
 
+import android.animation.ObjectAnimator
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -63,11 +66,7 @@ class DownloadLessonsAdapter(
                     binding.buttonDownload.visibility = android.view.View.GONE
                     binding.progressContainer.visibility = android.view.View.VISIBLE
 
-
-                    binding.progressDownload.progress = lesson.progress
-
-
-                    binding.textProgress.text = "${lesson.progress}%"
+                    animateProgress(lesson.progress)
 
                     binding.cardContainer.setCardBackgroundColor(
                         binding.root.context.getColor(android.R.color.white)
@@ -93,6 +92,27 @@ class DownloadLessonsAdapter(
             binding.itemContainer.setOnClickListener {
                 onDownloadClick(lesson.id)
             }
+        }
+
+        private fun animateProgress(newProgress: Int) {
+            val lastProgress = (binding.progressDownload.tag as? Int) ?: binding.progressDownload.progress
+            binding.progressDownload.tag = newProgress
+
+            if (newProgress == lastProgress) {
+                binding.textProgress.text = "$newProgress%"
+                return
+            }
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                binding.progressDownload.setProgress(newProgress, true)
+            } else {
+                ObjectAnimator.ofInt(binding.progressDownload, "progress", lastProgress, newProgress).apply {
+                    duration = 250
+                    interpolator = DecelerateInterpolator()
+                }.start()
+            }
+
+            binding.textProgress.text = "$newProgress%"
         }
     }
 

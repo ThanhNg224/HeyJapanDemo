@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -16,6 +17,7 @@ import com.example.testapp.core.util.applyStatusBarInsets
 import com.example.testapp.databinding.FragmentDownloadManagerBinding
 import com.example.testapp.feature.downloads.presentation.adapter.DownloadLessonsAdapter
 import com.example.testapp.feature.downloads.presentation.viewmodel.DownloadManagerViewModel
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -28,6 +30,12 @@ class DownloadManagerFragment : Fragment() {
 
     private val viewModel: DownloadManagerViewModel by viewModels()
     private lateinit var adapter: DownloadLessonsAdapter
+
+    private val backPressedCallback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            handleBackPress()
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,9 +52,17 @@ class DownloadManagerFragment : Fragment() {
         binding.root.applyStatusBarInsets()
 
         hideBottomNavigation()
+        setupBackPress()
         setupRecyclerView()
         setupClickListeners()
         observeUiState()
+    }
+
+    private fun setupBackPress() {
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            backPressedCallback
+        )
     }
 
     private fun setupRecyclerView() {
@@ -62,12 +78,38 @@ class DownloadManagerFragment : Fragment() {
 
     private fun setupClickListeners() {
         binding.buttonBack.setOnClickListener {
-            findNavController().navigateUp()
+            handleBackPress()
         }
 
         binding.fabDownloadAll.setOnClickListener {
             viewModel.onDownloadAllClicked()
         }
+    }
+
+    private fun handleBackPress() {
+        val currentState = viewModel.uiState.value
+
+        if (currentState.hasOngoingDownload) {
+            showExitConfirmationDialog()
+        } else {
+            findNavController().navigateUp()
+        }
+    }
+
+    private fun showExitConfirmationDialog() {
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle("Exit Download Manager")
+            .setMessage("If you exit, all download processes will be stopped. Do you want to exit?")
+            .setPositiveButton("Exit") { dialog, _ ->
+                viewModel.cancelAllDownloads()
+                dialog.dismiss()
+                findNavController().navigateUp()
+            }
+            .setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .setCancelable(true)
+            .show()
     }
 
     private fun observeUiState() {
@@ -90,10 +132,10 @@ class DownloadManagerFragment : Fragment() {
 // header download progress
         val downloadingCount = state.lessons.count { it.status == com.example.testapp.feature.downloads.domain.entities.DownloadStatusUi.DOWNLOADING }
         if (downloadingCount > 0) {
-            binding.textDownloadProgress.isVisible = true
+            binding.layoutDownloadProgressContainer.isVisible = true
             binding.textDownloadProgress.text = downloadingCount.toString()
         } else {
-            binding.textDownloadProgress.isVisible = false
+            binding.layoutDownloadProgressContainer.isVisible = false
         }
 
 // Update list
@@ -105,6 +147,17 @@ class DownloadManagerFragment : Fragment() {
         // Show/hide empty state
         binding.textEmptyState.isVisible = state.lessons.isEmpty() && !state.isLoading
         binding.recyclerViewLessons.isVisible = state.lessons.isNotEmpty()
+    }
+
+    override fun onResume() {
+        super.onResume()
+
+        viewLifecycleOwner.lifecycleScope.launch {
+
+            viewModel.retry()
+            kotlinx.coroutines.delay(500)
+            viewModel.retry()
+        }
     }
 
     override fun onDestroyView() {
