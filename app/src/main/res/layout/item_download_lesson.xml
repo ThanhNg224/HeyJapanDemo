@@ -56,6 +56,17 @@
             android:clickable="false"
             android:focusable="false" />
 
+        <!-- Lottie Animation for Preparing State -->
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lottie_preparing"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:visibility="gone"
+            app:lottie_rawRes="@raw/in_progress"
+            app:lottie_autoPlay="false"
+            app:lottie_loop="true"
+            app:lottie_repeatMode="restart" />
+
         <!-- Progress Container -->
         <FrameLayout
             android:id="@+id/progress_container"

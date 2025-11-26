@@ -77,6 +77,7 @@ class DownloadManagerViewModel @Inject constructor(
                     }
                     downloadJobs[lessonId] = job
                 }
+                DownloadStatusUi.FETCHING_DETAIL,
                 DownloadStatusUi.DOWNLOADING -> {
                     // Cancel the download job
                     downloadJobs[lessonId]?.cancel()
@@ -132,7 +133,7 @@ class DownloadManagerViewModel @Inject constructor(
         return when (status) {
             com.example.testapp.feature.downloads.domain.entities.DownloadStatus.NOT_DOWNLOADED,
             com.example.testapp.feature.downloads.domain.entities.DownloadStatus.FAILED -> DownloadStatusUi.NOT_DOWNLOADED
-            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.FETCHING_DETAIL,
+            com.example.testapp.feature.downloads.domain.entities.DownloadStatus.FETCHING_DETAIL -> DownloadStatusUi.FETCHING_DETAIL
             com.example.testapp.feature.downloads.domain.entities.DownloadStatus.DOWNLOADING_ZIP,
             com.example.testapp.feature.downloads.domain.entities.DownloadStatus.UNZIPPING -> DownloadStatusUi.DOWNLOADING
             com.example.testapp.feature.downloads.domain.entities.DownloadStatus.COMPLETED -> DownloadStatusUi.DOWNLOADED
@@ -211,7 +212,7 @@ class DownloadManagerViewModel @Inject constructor(
     fun cancelAllDownloads() {
         // Get list of downloading lessons for cleanup
         val downloadingLessonIds = _uiState.value.lessons
-            .filter { it.status == DownloadStatusUi.DOWNLOADING }
+            .filter { it.status == DownloadStatusUi.FETCHING_DETAIL || it.status == DownloadStatusUi.DOWNLOADING }
             .map { it.id }
 
         val jobsToCancel = downloadJobs.values.toList()
@@ -224,7 +225,7 @@ class DownloadManagerViewModel @Inject constructor(
 
         _uiState.update { state ->
             val updatedLessons = state.lessons.map { lesson ->
-                if (lesson.status == DownloadStatusUi.DOWNLOADING) {
+                if (lesson.status == DownloadStatusUi.FETCHING_DETAIL || lesson.status == DownloadStatusUi.DOWNLOADING) {
                     lesson.copy(
                         status = DownloadStatusUi.NOT_DOWNLOADED,
                         progress = 0

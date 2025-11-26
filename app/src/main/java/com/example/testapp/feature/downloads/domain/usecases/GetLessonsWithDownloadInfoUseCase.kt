@@ -48,7 +48,8 @@ class GetLessonsWithDownloadInfoUseCase @Inject constructor(
     private fun mapDownloadStatusToUi(status: DownloadStatus?): DownloadStatusUi {
         return when (status) {
             null, DownloadStatus.NOT_DOWNLOADED, DownloadStatus.FAILED -> DownloadStatusUi.NOT_DOWNLOADED
-            DownloadStatus.FETCHING_DETAIL, DownloadStatus.DOWNLOADING_ZIP, DownloadStatus.UNZIPPING -> DownloadStatusUi.DOWNLOADING
+            DownloadStatus.FETCHING_DETAIL -> DownloadStatusUi.FETCHING_DETAIL
+            DownloadStatus.DOWNLOADING_ZIP, DownloadStatus.UNZIPPING -> DownloadStatusUi.DOWNLOADING
             DownloadStatus.COMPLETED -> DownloadStatusUi.DOWNLOADED
         }
     }

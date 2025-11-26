@@ -8,12 +8,14 @@ import com.example.testapp.feature.downloads.data.services.LessonFileStorageServ
 import com.example.testapp.feature.downloads.domain.entities.DownloadStatus
 import com.example.testapp.feature.downloads.domain.entities.LessonDownloadInfo
 import com.example.testapp.feature.downloads.domain.repositories.LessonDownloadsRepository
+import android.os.SystemClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import javax.inject.Inject
 
 class LessonDownloadsRepositoryImpl @Inject constructor(
@@ -66,14 +68,11 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
 
             fileStorageService.saveDetailJson(lessonId, jsonContent)
 
-            emit(detailInfo.copy(progress = 10, detailJsonPath = detailJsonPath))
-            dao.updateProgress(lessonId, DownloadStatus.FETCHING_DETAIL.name, 10)
-
-            // Stage 2: DOWNLOADING_ZIP (10-80%)
+            // Stage 2: DOWNLOADING_ZIP
             val zipInfo = LessonDownloadInfo(
                 lessonId = lessonId,
                 status = DownloadStatus.DOWNLOADING_ZIP,
-                progress = 10,
+                progress = 0,
                 detailJsonPath = detailJsonPath
             )
             dao.insert(zipInfo.toEntity())
@@ -90,47 +89,68 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
 
             val (inputStream, contentLength) = downloadResult.getOrThrow()
 
-            // Stream download with progress updates
+
             val zipFile = java.io.File(zipPath)
-            zipFile.outputStream().use { outputStream ->
-                var downloaded = 0L
-                var lastEmittedBytes = 0L
-                var lastEmittedProgress = 10
-                val emitThresholdBytes = 50 * 1024
-                val buffer = ByteArray(8192)
-                var bytesRead: Int
+            inputStream.use { stream ->
+                // Use BufferedOutputStream for better disk write performance
+                zipFile.outputStream().buffered(16 * 1024).use { outputStream ->
+                    var downloaded = 0L
+                    var lastEmittedProgress = 0
+                    var lastDbUpdateProgress = 0
+                    val downloadRangeEnd = 92
+                    val buffer = ByteArray(8 * 1024)
+                    val estimatedTotalBytes = if (contentLength > 0) contentLength else 5_000_000L
+                    var lastEmitTime = SystemClock.elapsedRealtime()
+                    var lastDbUpdateTime = SystemClock.elapsedRealtime()
+                    val minEmitIntervalMs = 200L
+                    val minDbUpdateIntervalMs = 3000L // Update DB every 3 seconds max
+                    val minDbUpdateProgressDelta = 5 // Or every 5% progress
+                    var bytesRead: Int
 
-                while (inputStream.read(buffer).also { bytesRead = it } != -1) {
-                    outputStream.write(buffer, 0, bytesRead)
-                    downloaded += bytesRead
+                    while (stream.read(buffer).also { bytesRead = it } != -1) {
+                        outputStream.write(buffer, 0, bytesRead)
+                        downloaded += bytesRead
 
-                    val zipProgress = if (contentLength > 0) {
-                        10 + ((downloaded.toFloat() / contentLength) * 70).toInt()
-                    } else {
-                        // fallback when content length is unknown: advance slowly based on bytes
-                        10 + (downloaded / 1024).coerceAtMost(70).toInt()
+                        val rawProgress = ((downloaded.toDouble() / estimatedTotalBytes) * downloadRangeEnd).roundToInt()
+                        val zipProgress = rawProgress.coerceIn(0, downloadRangeEnd)
+
+                        val now = SystemClock.elapsedRealtime()
+                        val timeSinceLastEmit = now - lastEmitTime
+
+                        // Emit to UI when progress increases OR after 200ms
+                        if (zipProgress > lastEmittedProgress || timeSinceLastEmit >= minEmitIntervalMs) {
+                            lastEmittedProgress = zipProgress
+                            lastEmitTime = now
+
+                            // Batch database updates: only write every 3 seconds or 5% progress change
+                            val timeSinceLastDbUpdate = now - lastDbUpdateTime
+                            val progressDelta = zipProgress - lastDbUpdateProgress
+
+                            if (progressDelta >= minDbUpdateProgressDelta || timeSinceLastDbUpdate >= minDbUpdateIntervalMs) {
+                                dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, zipProgress)
+                                lastDbUpdateProgress = zipProgress
+                                lastDbUpdateTime = now
+                            }
+
+                            emit(zipInfo.copy(progress = zipProgress, zipPath = zipPath))
+                        }
                     }
 
-                    val shouldEmit = (zipProgress > lastEmittedProgress) ||
-                        (downloaded - lastEmittedBytes >= emitThresholdBytes)
-
-                    if (shouldEmit) {
-                        lastEmittedProgress = zipProgress
-                        lastEmittedBytes = downloaded
-                        dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, zipProgress)
-                        emit(zipInfo.copy(progress = zipProgress, zipPath = zipPath))
+                    // Final DB update to ensure we're at the correct progress
+                    if (lastDbUpdateProgress != lastEmittedProgress) {
+                        dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, lastEmittedProgress)
                     }
                 }
             }
 
-            emit(zipInfo.copy(progress = 80, zipPath = zipPath))
-            dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, 80)
+            emit(zipInfo.copy(progress = 95, zipPath = zipPath))
+            dao.updateProgress(lessonId, DownloadStatus.DOWNLOADING_ZIP.name, 95)
 
-            //UNZIPPING (80-100%)
+            //UNZIPPING (95-100%)
             val unzipInfo = LessonDownloadInfo(
                 lessonId = lessonId,
                 status = DownloadStatus.UNZIPPING,
-                progress = 80,
+                progress = 95,
                 detailJsonPath = detailJsonPath,
                 zipPath = zipPath
             )
@@ -141,8 +161,8 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
             val contentDirPath = fileStorageService.getContentDirPath(lessonId)
             fileStorageService.unzipToContent(lessonId)
 
-            emit(unzipInfo.copy(progress = 90, contentDirPath = contentDirPath))
-            dao.updateProgress(lessonId, DownloadStatus.UNZIPPING.name, 90)
+            emit(unzipInfo.copy(progress = 98, contentDirPath = contentDirPath))
+            dao.updateProgress(lessonId, DownloadStatus.UNZIPPING.name, 98)
 
             // COMPLETED
             val completedInfo = LessonDownloadInfo(
@@ -201,4 +221,3 @@ class LessonDownloadsRepositoryImpl @Inject constructor(
         dao.insert(failedInfo.toEntity())
     }
 }
-

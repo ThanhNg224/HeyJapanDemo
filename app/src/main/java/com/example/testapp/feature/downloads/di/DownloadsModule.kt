@@ -1,6 +1,7 @@
 package com.example.testapp.feature.downloads.di
 
 import com.example.testapp.core.data.local.AppDatabase
+import com.example.testapp.core.di.DownloadRetrofit
 import com.example.testapp.feature.downloads.data.local.LessonDownloadsDao
 import com.example.testapp.feature.downloads.data.remote.LessonDownloadApiService
 import com.example.testapp.feature.downloads.data.repositories.LessonDownloadsRepositoryImpl
@@ -35,7 +36,7 @@ abstract class DownloadsModule {
 
         @Provides
         @Singleton
-        fun provideLessonDownloadApiService(retrofit: Retrofit): LessonDownloadApiService {
+        fun provideLessonDownloadApiService(@DownloadRetrofit retrofit: Retrofit): LessonDownloadApiService {
             return retrofit.create(LessonDownloadApiService::class.java)
         }
     }

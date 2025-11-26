@@ -65,6 +65,9 @@ dependencies {
     // Coil
     implementation(libs.coil)
 
+    // Lottie
+    implementation(libs.lottie)
+
     // Fragment & AppCompat
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.appcompat)

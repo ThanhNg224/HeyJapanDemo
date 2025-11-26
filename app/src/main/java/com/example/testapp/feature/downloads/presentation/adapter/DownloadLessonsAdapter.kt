@@ -18,6 +18,10 @@ class DownloadLessonsAdapter(
     private val onDownloadClick: (String) -> Unit
 ) : ListAdapter<DownloadableLesson, DownloadLessonsAdapter.DownloadLessonViewHolder>(DiffCallback) {
 
+    init {
+        setHasStableIds(true)
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DownloadLessonViewHolder {
         val binding = ItemDownloadLessonBinding.inflate(
             LayoutInflater.from(parent.context),
@@ -31,6 +35,10 @@ class DownloadLessonsAdapter(
         holder.bind(getItem(position))
     }
 
+    override fun getItemId(position: Int): Long {
+        return getItem(position).id.hashCode().toLong()
+    }
+
     class DownloadLessonViewHolder(
         private val binding: ItemDownloadLessonBinding,
         private val onDownloadClick: (String) -> Unit
@@ -41,7 +49,7 @@ class DownloadLessonsAdapter(
 
             // Load icon
             binding.imageLessonIcon.load(lesson.iconUrl) {
-                crossfade(true)
+                crossfade(false)
                 placeholder(R.drawable.ic_placeholder)
                 error(R.drawable.ic_placeholder)
             }
@@ -50,7 +58,13 @@ class DownloadLessonsAdapter(
             when (lesson.status) {
                 DownloadStatusUi.NOT_DOWNLOADED -> {
                     binding.buttonDownload.visibility = android.view.View.VISIBLE
+                    binding.lottiePreparing.visibility = android.view.View.GONE
                     binding.progressContainer.visibility = android.view.View.GONE
+
+                    if (binding.lottiePreparing.isAnimating) {
+                        binding.lottiePreparing.pauseAnimation()
+                    }
+
                     binding.buttonDownload.setImageResource(android.R.drawable.stat_sys_download)
                     binding.buttonDownload.setColorFilter(
                         binding.root.context.getColor(R.color.green),
@@ -62,9 +76,29 @@ class DownloadLessonsAdapter(
                         binding.root.context.getColor(android.R.color.white)
                     )
                 }
+                DownloadStatusUi.FETCHING_DETAIL -> {
+                    binding.buttonDownload.visibility = android.view.View.GONE
+                    binding.progressContainer.visibility = android.view.View.GONE
+                    binding.lottiePreparing.visibility = android.view.View.VISIBLE
+
+                    // Set animation speed to 1.5x for faster, more frequent blinking
+                    binding.lottiePreparing.speed = 1.5f
+                    if (!binding.lottiePreparing.isAnimating) {
+                        binding.lottiePreparing.playAnimation()
+                    }
+
+                    binding.cardContainer.setCardBackgroundColor(
+                        binding.root.context.getColor(android.R.color.white)
+                    )
+                }
                 DownloadStatusUi.DOWNLOADING -> {
                     binding.buttonDownload.visibility = android.view.View.GONE
+                    binding.lottiePreparing.visibility = android.view.View.GONE
                     binding.progressContainer.visibility = android.view.View.VISIBLE
+
+                    if (binding.lottiePreparing.isAnimating) {
+                        binding.lottiePreparing.pauseAnimation()
+                    }
 
                     animateProgress(lesson.progress)
 
@@ -74,7 +108,13 @@ class DownloadLessonsAdapter(
                 }
                 DownloadStatusUi.DOWNLOADED -> {
                     binding.buttonDownload.visibility = android.view.View.VISIBLE
+                    binding.lottiePreparing.visibility = android.view.View.GONE
                     binding.progressContainer.visibility = android.view.View.GONE
+
+                    if (binding.lottiePreparing.isAnimating) {
+                        binding.lottiePreparing.pauseAnimation()
+                    }
+
                     binding.buttonDownload.setImageResource(R.drawable.ic_delete)
                     binding.buttonDownload.setColorFilter(
                         binding.root.context.getColor(R.color.grey_600),

@@ -73,6 +73,7 @@ class DownloadManagerFragment : Fragment() {
         binding.recyclerViewLessons.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = this@DownloadManagerFragment.adapter
+            (itemAnimator as? androidx.recyclerview.widget.SimpleItemAnimator)?.supportsChangeAnimations = false
         }
     }
 
