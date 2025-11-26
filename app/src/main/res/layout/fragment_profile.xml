@@ -87,6 +87,29 @@
                 android:layout_marginEnd="16dp"
                 android:background="#E0E0E0" />
 
+            <!-- Download Manager -->
+            <TextView
+                android:id="@+id/item_download_manager"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:drawableStart="@drawable/ic_download"
+                android:drawableEnd="@android:drawable/ic_menu_more"
+                android:drawablePadding="16dp"
+                android:focusable="true"
+                android:padding="16dp"
+                android:text="Download Manager"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="#E0E0E0" />
+
             <!-- Notifications -->
             <TextView
                 android:id="@+id/item_notifications"

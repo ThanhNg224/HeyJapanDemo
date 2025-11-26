@@ -1,6 +1,7 @@
 package com.example.testapp
 
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import androidx.navigation.fragment.NavHostFragment
@@ -25,6 +26,14 @@ class MainActivity : AppCompatActivity() {
         const val TAB_NOTIFICATIONS = "tab_notifications"
         const val TAB_PROFILE = "tab_profile"
         const val KEY_CURRENT_TAB = "current_tab"
+
+        // Destinations where bottom nav should be visible (main tab destinations)
+        val BOTTOM_NAV_VISIBLE_DESTINATIONS = setOf(
+            R.id.lessonsFragment,
+            R.id.searchFragment,
+            R.id.notificationsFragment,
+            R.id.profileFragment
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,6 +50,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         setupBottomNavigationBar()
+        setupNavigationListener()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -110,6 +120,29 @@ class MainActivity : AppCompatActivity() {
         }
 
         currentTabTag = tag
+    }
+
+    private fun setupNavigationListener() {
+        // Listen to destination changes across all NavHostFragments
+        supportFragmentManager.addFragmentOnAttachListener { _, fragment ->
+            if (fragment is NavHostFragment) {
+                fragment.navController.addOnDestinationChangedListener { _, destination, _ ->
+                    // Show bottom nav only on main tab destinations
+                    val shouldShowBottomNav = destination.id in BOTTOM_NAV_VISIBLE_DESTINATIONS
+                    binding.bottomNavCard.visibility = if (shouldShowBottomNav) View.VISIBLE else View.GONE
+                }
+            }
+        }
+
+        // Setup listener for any existing NavHostFragments
+        supportFragmentManager.fragments.forEach { fragment ->
+            if (fragment is NavHostFragment) {
+                fragment.navController.addOnDestinationChangedListener { _, destination, _ ->
+                    val shouldShowBottomNav = destination.id in BOTTOM_NAV_VISIBLE_DESTINATIONS
+                    binding.bottomNavCard.visibility = if (shouldShowBottomNav) View.VISIBLE else View.GONE
+                }
+            }
+        }
     }
 
 

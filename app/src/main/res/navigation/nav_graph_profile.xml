@@ -11,12 +11,20 @@
         <action
             android:id="@+id/action_profileFragment_to_paymentMethodsFragment"
             app:destination="@id/paymentMethodsFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_downloadManagerFragment"
+            app:destination="@id/downloadManagerFragment" />
     </fragment>
 
     <fragment
         android:id="@+id/paymentMethodsFragment"
         android:name="com.example.testapp.feature.payment.presentation.ui.PaymentMethodsFragment"
         android:label="Payment Methods" />
+
+    <fragment
+        android:id="@+id/downloadManagerFragment"
+        android:name="com.example.testapp.feature.downloads.presentation.ui.DownloadManagerFragment"
+        android:label="Download Manager" />
 
 </navigation>
 

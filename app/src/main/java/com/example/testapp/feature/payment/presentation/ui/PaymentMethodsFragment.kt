@@ -44,7 +44,6 @@ class PaymentMethodsFragment : Fragment() {
         // Apply status bar insets to root view
         binding.root.applyStatusBarInsets()
 
-        hideBottomNavigation()
         setupCardCarousel()
         setupPaymentMethodsGrid()
         setupClickListeners()
@@ -163,17 +162,9 @@ class PaymentMethodsFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        showBottomNavigation()
         _binding = null
     }
 
-    private fun hideBottomNavigation() {
-        activity?.findViewById<View>(R.id.bottom_nav_card)?.visibility = View.GONE
-    }
-
-    private fun showBottomNavigation() {
-        activity?.findViewById<View>(R.id.bottom_nav_card)?.visibility = View.VISIBLE
-    }
 
     private class GridSpacingItemDecoration(
         private val spanCount: Int,
