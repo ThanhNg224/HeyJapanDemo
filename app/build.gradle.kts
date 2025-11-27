@@ -7,13 +7,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.testapp"
+    namespace = "com.example.demoHeyJapan"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.example.testapp"
+        applicationId = "com.example.demoHeyJapan"
         minSdk = 29
         targetSdk = 36
         versionCode = 1
@@ -64,6 +64,9 @@ dependencies {
 
     // Coil
     implementation(libs.coil)
+
+    // Lottie
+    implementation(libs.lottie)
 
     // Fragment & AppCompat
     implementation(libs.androidx.fragment.ktx)
