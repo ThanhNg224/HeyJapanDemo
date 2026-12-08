@@ -6,6 +6,7 @@ import com.example.demoHeyJapan.feature.downloads.domain.entities.DownloadStatus
 import com.example.demoHeyJapan.feature.downloads.domain.repositories.LessonDownloadsRepository
 import com.example.demoHeyJapan.feature.lessons.domain.entities.LessonDisplayType
 import com.example.demoHeyJapan.feature.lessons.domain.usecases.GetLessonsUseCase
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
@@ -15,12 +16,7 @@ class GetLessonsWithDownloadInfoUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(language: String = "en"): Result<List<DownloadableLesson>> {
         return try {
-            val lessonsResult = getLessonsUseCase(language)
-            if (lessonsResult.isFailure) {
-                return Result.failure(lessonsResult.exceptionOrNull() ?: Exception("Failed to load lessons"))
-            }
-
-            val rows = lessonsResult.getOrThrow()
+            val rows = getLessonsUseCase(language).getOrThrow()
             val allLessons = rows.flatMap { row -> row.lessons }
                 .filter { it.displayType == LessonDisplayType.LESSON }
 
@@ -40,6 +36,8 @@ class GetLessonsWithDownloadInfoUseCase @Inject constructor(
             }
 
             Result.success(downloadableLessons)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.failure(e)
         }
